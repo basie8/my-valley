@@ -11067,7 +11067,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
   ];
   $('fauna').innerHTML = FA.map(
     ([k, z, t]) =>
-      `<div class="${Object.values(FIVE).some((f) => f[1].includes(k)) ? 'five' : ''}"><img src="a-${k}.webp" data-k="${k}" alt="3D model of a ${JN[k].toLowerCase()}" width="640" height="512" loading="lazy"><h3>${JN[k]}</h3><p class="sz">${z}</p><p>${t}</p></div>`,
+      `<div class="${Object.values(FIVE).some((f) => f[1].includes(k)) ? 'five' : ''}"><img src="a-${k}.webp" data-k="${k}" alt="3D model: ${JN[k]}" width="640" height="512" loading="lazy"><h3>${JN[k]}</h3><p class="sz">${z}</p><p>${t}</p></div>`,
   ).join('');
   const TR = [
     ['palm', 'Date palm', 'summer', 'Lines the beachfront at Camps Bay. Planted, not native, but part of the view.'],
