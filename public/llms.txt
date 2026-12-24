@@ -1,0 +1,35 @@
+# My Valley
+
+> Two free, living nature scenes in your browser: a South African bushveld safari and a snowy winter valley. Learn about wildlife, relax to nature sounds, or run them full screen as a screensaver.
+
+Free to use, no account, nothing to install. Needs a browser with 3D graphics (WebGL 2).
+
+## Pages
+
+- [The Bushveld](https://my-valley.pages.dev/bushveld/): A living South African safari in your browser: the Big Five and 28 animals, bushveld trees, seasons, thunderstorms, a boma fire and real Kruger sounds. For learning, relaxing or a safari screensaver.
+- [The Winter Valley](https://my-valley.pages.dev/winter/): A living winter landscape in your browser: a wooden hut, river, falling snow, blizzards, northern lights and 19 animals. Relax to nature sounds, learn how wildlife survives winter, or use it as a snow screensaver.
+
+## The Bushveld
+
+Teaches:
+- The Big Five and other South African safari animals, with size and behaviour
+- When savanna animals feed, drink, rest and sleep
+- Bushveld trees and how they change through the year
+- Bushveld seasons and summer thunderstorms
+- Moon phases seen from the southern hemisphere
+
+- For learning: Sizes and behaviour for 28 animals, notes on 10 bushveld trees, four seasons, eight moon phases and the storms of the South African summer. Children can tap animals in the scene and tick them off in a field journal. The animals follow a researched daily routine, so a class can watch who drinks at dawn and who rests at noon.
+- For relaxing: Real recordings of birdsong, wind, rain and a crackling fire play along with the scene. Set the pace to calm, sit by the boma fire after dark, and use it for winding down, reading or quiet background company.
+- As a screensaver: Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.
+
+## The Winter Valley
+
+Teaches:
+- How animals survive winter in Canada, Lapland, Norway, the Alps and Hokkaido
+- How snow builds up in storms and melts in sunshine
+- Moon phases and the northern lights
+- How winter weather changes through a day
+
+- For learning: Short facts on how 19 animals get through winter, five cold regions of the world, eight moon phases, and snow that builds up and melts with the weather. Children can tap animals in the scene and tick them off in a field journal.
+- For relaxing: Wind, river, rain, owls and the crackle of the hut’s fire follow the weather. Set the pace to calm and let the snow fall while you read, rest or fall asleep.
+- As a screensaver: Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.

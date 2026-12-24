@@ -21,3 +21,9 @@ jobs:
         run: |
           [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::CLOUDFLARE_API_TOKEN_VALLEY secret is not set (repo Settings > Secrets and variables > Actions)"; exit 1; }
           bash scripts/deploy.sh
+      - name: IndexNow (Bing, Yandex and other engines) and live checks
+        run: |
+          sleep 20
+          python3 scripts/indexnow.py || true
+          for p in / /bushveld/ /winter/ /robots.txt /sitemap.xml /llms.txt /BingSiteAuth.xml /google13f81f5b77a20a46.html; do echo "$p $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://my-valley.pages.dev$p)"; done
+          curl -sI https://my-valley.pages.dev/ | grep -i robots || echo "no noindex header"
