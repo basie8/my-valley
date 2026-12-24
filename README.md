@@ -1,9 +1,10 @@
 # My valley
 
-Two living landscapes and a front page to choose between them. The whole site is in `public/` (no build step).
+Three living landscapes and a front page to choose between them. The whole site is in `public/` (no build step).
 
 - `/` front page
 - `/bushveld/` The Bushveld, a South African safari valley
+- `/cape/` The Cape Shore, seven Cape Town beaches
 - `/winter/` The Winter Valley
 
 Every push to `main` deploys to Cloudflare Pages (project `my-valley`) through `.github/workflows/deploy.yml`.

@@ -2,6 +2,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /bushveld/*.webp
   Cache-Control: public, max-age=86400
+/cape/*.webp
+  Cache-Control: public, max-age=86400
 /winter/*.webp
   Cache-Control: public, max-age=86400
 /img/*

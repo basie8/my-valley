@@ -1,4 +1,4 @@
-"""Makes the three pages readable to search engines: titles, descriptions, structured data, sitemap, llms.txt,
+"""Makes the four pages readable to search engines: titles, descriptions, structured data, sitemap, llms.txt,
 and the text the valley pages build by script written into the HTML. Run after assemble.py. Needs Playwright.
 usage: python3 scripts/seo.py"""
 import datetime, functools, html, http.server, json, pathlib, re, threading
@@ -9,14 +9,19 @@ BING = '37552B4DCFF645B63D80EA9591926722'
 TODAY = datetime.date.today().isoformat()
 PG = {
   '': dict(name='My Valley', title='My Valley: living nature scenes to learn from, relax with or use as a screensaver', img='/img/share.jpg',
-    desc='Two free, living nature scenes in your browser: a South African bushveld safari and a snowy winter valley. Learn about wildlife, relax to nature sounds, or run them full screen as a screensaver.',
-    kw='nature scene, relaxing nature sounds, nature screensaver, ambient video alternative, wildlife education, safari, winter landscape, live wallpaper for TV',
-    about=['Nature', 'Wildlife', 'Relaxation', 'Screensaver', 'Savanna', 'Winter']),
+    desc='Three free, living nature scenes in your browser: a South African bushveld safari, the beaches of Cape Town and a snowy winter valley. Learn about wildlife, relax to nature sounds, or run them as a screensaver.',
+    kw='nature scene, relaxing nature sounds, nature screensaver, ambient video alternative, wildlife education, safari, ocean waves, Table Mountain, winter landscape, live wallpaper for TV',
+    about=['Nature', 'Wildlife', 'Relaxation', 'Screensaver', 'Savanna', 'Ocean', 'Winter']),
   'bushveld': dict(name='The Bushveld', title='The Bushveld: living South African safari scene, animal facts and screensaver', img='/img/share-bushveld.jpg',
     desc='A living South African safari in your browser: the Big Five and 28 animals, bushveld trees, seasons, thunderstorms, a boma fire and real Kruger sounds. For learning, relaxing or a safari screensaver.',
     kw='South African safari, bushveld, Big Five, Kruger National Park animals, savanna animals for kids, African nature sounds, safari screensaver, campfire screensaver, marula tree, baobab',
     about=['Bushveld', 'Big Five game', 'Kruger National Park', 'Savanna', 'Thunderstorm', 'Relaxation', 'Screensaver'],
     teaches=['The Big Five and other South African safari animals, with size and behaviour', 'When savanna animals feed, drink, rest and sleep', 'Bushveld trees and how they change through the year', 'Bushveld seasons and summer thunderstorms', 'Moon phases seen from the southern hemisphere']),
+  'cape': dict(name='The Cape Shore', title='The Cape Shore: living Cape Town beach scene with Table Mountain, whales and penguins', img='/img/share-cape.jpg',
+    desc='A living Cape Town beach in your browser: seven beaches from Blouberg and Clifton to Boulders, Table Mountain, breaking waves, whales, dolphins, seals and penguins. For learning, relaxing or an ocean screensaver.',
+    kw='Cape Town beach, Table Mountain, Bloubergstrand, Clifton, Camps Bay, Boulders Beach penguins, southern right whale, whale season Cape Town, ocean screensaver, relaxing wave sounds, Marine Big Five',
+    about=['Table Mountain', 'Cape Town', 'Atlantic Ocean', 'African penguin', 'Southern right whale', 'Beach', 'Relaxation', 'Screensaver'],
+    teaches=['Whales, dolphins, seals, penguins and shorebirds of the Cape, with size and behaviour', 'The best months to see whales, flowers, sanderlings and the tablecloth around Cape Town', 'How the south-easter makes the tablecloth cloud on Table Mountain', 'Cape seasons, winter cold fronts and sea fog', 'Moon phases and stars seen from the southern hemisphere']),
   'winter': dict(name='The Winter Valley', title='The Winter Valley: relaxing snow scene, winter wildlife facts and screensaver', img='/img/share-winter.jpg',
     desc='A living winter landscape in your browser: a wooden hut, river, falling snow, blizzards, northern lights and 19 animals. Relax to nature sounds, learn how wildlife survives winter, or use it as a snow screensaver.',
     kw='relaxing snow scene, snow screensaver, winter ambience, northern lights, winter nature sounds, cosy cabin in snow, how animals survive winter, moon phases',
@@ -27,6 +32,10 @@ USE = {
   'bushveld': ('Learn, relax or leave it on screen', [
     ('For learning', 'Sizes and behaviour for 28 animals, notes on 10 bushveld trees, four seasons, eight moon phases and the storms of the South African summer. Children can tap animals in the scene and tick them off in a field journal. The animals follow a researched daily routine, so a class can watch who drinks at dawn and who rests at noon.'),
     ('For relaxing', 'Real recordings of birdsong, wind, rain and a crackling fire play along with the scene. Set the pace to calm, sit by the boma fire after dark, and use it for winding down, reading or quiet background company.'),
+    ('As a screensaver', 'Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.')]),
+  'cape': ('Learn, relax or leave it on screen', [
+    ('For learning', 'Sizes and behaviour for 32 animals of the beach, the rocks and the sea, plants of the dunes, the Marine Big Five, and a calendar of the best months to see each of them for real. Children can tap animals in the scene and tick them off in a field journal.'),
+    ('For relaxing', 'Waves, wind, gulls and a crackling fire follow the weather and the surf. Set the pace to calm, sit by the fire on the sand after dark, and use it for winding down, reading or falling asleep.'),
     ('As a screensaver', 'Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.')]),
   'winter': ('Learn, relax or leave it on screen', [
     ('For learning', 'Short facts on how 19 animals get through winter, five cold regions of the world, eight moon phases, and snow that builds up and melts with the weather. Children can tap animals in the scene and tick them off in a field journal.'),
@@ -42,7 +51,7 @@ def ld(k):
         g.append({'@type': ['WebApplication', 'LearningResource'], '@id': u + '#app', 'url': u, 'name': p['name'], 'description': p['desc'], 'image': img, 'inLanguage': 'en-GB', 'applicationCategory': 'EducationalApplication', 'applicationSubCategory': 'Relaxation and screensaver', 'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript and WebGL 2', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'GBP'}, 'learningResourceType': 'Interactive simulation', 'educationalUse': ['Self study', 'Classroom activity'], 'interactivityType': 'mixed', 'teaches': p['teaches'], 'featureList': ['Full-screen TV mode with sleep timer', 'Nature sounds', 'Animal and season facts', 'Weather, seasons and moon phases'], 'mainEntityOfPage': {'@id': u + '#page'}})
         g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'My Valley', 'item': B + '/'}, {'@type': 'ListItem', 'position': 2, 'name': p['name'], 'item': u}]})
     else:
-        page['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{B}/{q}/', 'name': PG[q]['name']} for i, q in enumerate(('bushveld', 'winter'))]}
+        page['mainEntity'] = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{B}/{q}/', 'name': PG[q]['name']} for i, q in enumerate(('bushveld', 'cape', 'winter'))]}
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
 def head(h, k):
     p = PG[k]; e = html.escape; u = f'{B}/{k}/' if k else B + '/'
@@ -65,7 +74,7 @@ def head(h, k):
     assert h.count(a) == 1; return h.replace(a, a + t)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
-IDS = {'bushveld': ['stages', 'seas', 'regions', 'flora', 'snds', 'five', 'fauna'], 'winter': ['stages', 'regions', 'snds', 'fauna']}
+IDS = {'cape': ['stages', 'seas', 'regions', 'flora', 'snds', 'five', 'fauna'], 'bushveld': ['stages', 'seas', 'regions', 'flora', 'snds', 'five', 'fauna'], 'winter': ['stages', 'regions', 'snds', 'fauna']}
 GET = '''i=>[...document.getElementById(i).children].map(c=>{const h=[...c.querySelectorAll('h3,p,b,span')].filter(e=>!e.querySelector('h3,p,b,span'));return h.length?h.map(e=>{const t=e.tagName=='H3'?'h3':'p',d=document.createElement('i');d.textContent=e.textContent;return `<${t}>${d.innerHTML}</${t}>`}).join(''):'<li>'+c.textContent.trim()+'</li>'}).filter(x=>x!='<li></li>').join('\\n')'''
 def main():
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8233), functools.partial(Q, directory=str(R))); threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -88,8 +97,8 @@ def main():
         x.append(f'<url><loc>{B}/{k + "/" if k else ""}</loc><lastmod>{TODAY}</lastmod>' + ''.join(f'<image:image><image:loc>{B}/{i}</image:loc></image:image>' for i in im) + '</url>')
     (R / 'sitemap.xml').write_text('\n'.join(x) + '\n</urlset>\n')
     o = ['# My Valley', '', '> ' + PG['']['desc'], '', 'Free to use, no account, nothing to install. Needs a browser with 3D graphics (WebGL 2).', '', '## Pages', '']
-    for k in ('bushveld', 'winter'): o.append(f"- [{PG[k]['name']}]({B}/{k}/): {PG[k]['desc']}")
-    for k in ('bushveld', 'winter'):
+    for k in ('bushveld', 'cape', 'winter'): o.append(f"- [{PG[k]['name']}]({B}/{k}/): {PG[k]['desc']}")
+    for k in ('bushveld', 'cape', 'winter'):
         o += ['', f"## {PG[k]['name']}", '', 'Teaches:'] + ['- ' + t for t in PG[k]['teaches']] + [''] + [f'- {a}: {c}' for a, c in USE[k][1]]
     (R / 'llms.txt').write_text('\n'.join(o) + '\n')
 if __name__ == '__main__': main()

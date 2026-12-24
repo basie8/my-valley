@@ -1,12 +1,13 @@
 # My Valley
 
-> Two free, living nature scenes in your browser: a South African bushveld safari and a snowy winter valley. Learn about wildlife, relax to nature sounds, or run them full screen as a screensaver.
+> Three free, living nature scenes in your browser: a South African bushveld safari, the beaches of Cape Town and a snowy winter valley. Learn about wildlife, relax to nature sounds, or run them as a screensaver.
 
 Free to use, no account, nothing to install. Needs a browser with 3D graphics (WebGL 2).
 
 ## Pages
 
 - [The Bushveld](https://my-valley.pages.dev/bushveld/): A living South African safari in your browser: the Big Five and 28 animals, bushveld trees, seasons, thunderstorms, a boma fire and real Kruger sounds. For learning, relaxing or a safari screensaver.
+- [The Cape Shore](https://my-valley.pages.dev/cape/): A living Cape Town beach in your browser: seven beaches from Blouberg and Clifton to Boulders, Table Mountain, breaking waves, whales, dolphins, seals and penguins. For learning, relaxing or an ocean screensaver.
 - [The Winter Valley](https://my-valley.pages.dev/winter/): A living winter landscape in your browser: a wooden hut, river, falling snow, blizzards, northern lights and 19 animals. Relax to nature sounds, learn how wildlife survives winter, or use it as a snow screensaver.
 
 ## The Bushveld
@@ -20,6 +21,19 @@ Teaches:
 
 - For learning: Sizes and behaviour for 28 animals, notes on 10 bushveld trees, four seasons, eight moon phases and the storms of the South African summer. Children can tap animals in the scene and tick them off in a field journal. The animals follow a researched daily routine, so a class can watch who drinks at dawn and who rests at noon.
 - For relaxing: Real recordings of birdsong, wind, rain and a crackling fire play along with the scene. Set the pace to calm, sit by the boma fire after dark, and use it for winding down, reading or quiet background company.
+- As a screensaver: Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.
+
+## The Cape Shore
+
+Teaches:
+- Whales, dolphins, seals, penguins and shorebirds of the Cape, with size and behaviour
+- The best months to see whales, flowers, sanderlings and the tablecloth around Cape Town
+- How the south-easter makes the tablecloth cloud on Table Mountain
+- Cape seasons, winter cold fronts and sea fog
+- Moon phases and stars seen from the southern hemisphere
+
+- For learning: Sizes and behaviour for 32 animals of the beach, the rocks and the sea, plants of the dunes, the Marine Big Five, and a calendar of the best months to see each of them for real. Children can tap animals in the scene and tick them off in a field journal.
+- For relaxing: Waves, wind, gulls and a crackling fire follow the weather and the surf. Set the pace to calm, sit by the fire on the sand after dark, and use it for winding down, reading or falling asleep.
 - As a screensaver: Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.
 
 ## The Winter Valley

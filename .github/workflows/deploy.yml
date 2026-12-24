@@ -25,6 +25,6 @@ jobs:
         run: |
           sleep 20
           python3 scripts/indexnow.py || true
-          for p in / /bushveld/ /winter/ /robots.txt /sitemap.xml /llms.txt /BingSiteAuth.xml /google13f81f5b77a20a46.html; do echo "$p $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://my-valley.pages.dev$p)"; done
+          for p in / /bushveld/ /cape/ /winter/ /robots.txt /sitemap.xml /llms.txt /BingSiteAuth.xml /google13f81f5b77a20a46.html; do echo "$p $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://my-valley.pages.dev$p)"; done
           curl -sI https://my-valley.pages.dev/ | grep -i robots || echo "no noindex header"
-          for u in https://my-valley.pages.dev/ https://my-valley.pages.dev/bushveld/ https://my-valley.pages.dev/winter/ https://the-christmas-story.pages.dev/; do echo "analytics $u $(curl -s -A 'Mozilla/5.0 Chrome/130' "$u" | grep -c cloudflareinsights)"; done
+          for u in https://my-valley.pages.dev/ https://my-valley.pages.dev/bushveld/ https://my-valley.pages.dev/cape/ https://my-valley.pages.dev/winter/ https://the-christmas-story.pages.dev/; do echo "analytics $u $(curl -s -A 'Mozilla/5.0 Chrome/130' "$u" | grep -c cloudflareinsights)"; done
