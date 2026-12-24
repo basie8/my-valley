@@ -25,6 +25,9 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none
 .lead{font-size:20px;color:var(--ice)}canvas,img{display:block}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#fall{display:none!important}.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s ease-in-out;animation:drift 22s ease-out both}.shot.on{opacity:1}@keyframes drift{to{transform:scale(1.07)}}.why{display:none}
+.lite .hero>canvas,.lite #time,.lite #pace,.lite #photo,.lite #fireside,.lite #make,.lite #moon,.lite #chart,.lite #chart~*,.lite #day h3:has(+p+#chart),.lite p:has(+#chart),.lite h3:has(+#chart),.lite #turn,.lite #nows,.lite .top p,.lite nav a[href="#make"],.lite nav a[href="#moon"],.lite #r1,.lite #r2,.lite #r3{display:none!important}
+.why a{position:relative;z-index:6;pointer-events:auto}.lite .why{display:block;pointer-events:auto;max-width:70ch;margin:2px 0 12px;font-size:16px;line-height:1.4}.why a{text-underline-offset:4px;display:inline-block;padding:6px 0}.quiet .why{display:none}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -35,7 +38,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none
 #xf{opacity:0;pointer-events:none;transition:opacity 2.2s ease-in-out}#blm{mix-blend-mode:screen;pointer-events:none;image-rendering:auto}#grade{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:0;pointer-events:none;transition:opacity 1.5s,background 1.5s}#note{min-height:1.55em;color:#fff;font-size:18px}
 #dark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:6;transition:opacity 1s}#tvc{position:absolute;right:max(4vw,24px);bottom:max(4vh,24px);z-index:5;font:500 clamp(34px,5vw,72px)/1 Alegreya,Georgia,serif;color:#ffffffb8;text-shadow:0 2px 14px #06123080;font-variant-numeric:tabular-nums;pointer-events:none}.still{cursor:none}.quiet{overflow:hidden}
 #tv{border:0;border-radius:8px;background:var(--mid);color:var(--snow);padding:26px;width:min(92vw,460px)}#tv::backdrop{background:#061230b0}#tv label{display:flex;gap:12px;align-items:center;min-height:44px}#tv input{width:22px;height:22px;accent-color:var(--ember)}#tvgo{background:var(--ember);color:#0a1a40;font-weight:700;padding:10px 26px;border-radius:24px;min-height:48px}#tvx{min-height:48px;padding:10px 20px}
-#veil{position:absolute;inset:0;background:#3a4a7c url(s-sunset.jpg) 60% 50%/cover;opacity:1;pointer-events:none;transition:opacity 1.6s}
+#veil{position:absolute;inset:0;background:#3a4a7c url(s-sunset.webp) 60% 50%/cover;opacity:1;pointer-events:none;transition:opacity 1.6s}
 .ui{position:absolute;z-index:5;left:0;right:0;padding:0 max(4vw,16px);transition:opacity .6s}
 .top{top:0;padding-top:12px;padding-bottom:70px;background:linear-gradient(#06123099,#06123000);text-shadow:0 1px 10px #061230b0}
 nav{display:flex;gap:2px 22px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
@@ -56,7 +59,7 @@ h1{font-size:clamp(40px,5.6vw,72px);margin-top:clamp(4px,2vh,22px)}
 @media(max-width:620px){nav{gap:0;justify-content:space-between;font-size:16px}.w{display:none}#make2{text-align:center}.row{gap:4px;width:100%}.row button{padding:6px 4px;font-size:15px;flex:1 1 auto;text-align:center;white-space:nowrap}.top p{font-size:17px}.say{gap:0 14px;font-size:15px}#stage{flex:1 0 100%}}
 </style>
 <header class="hero" id="top">
-<img id="fall" alt="A wooden hut beside a river under snowy mountains at sunset" src="s-sunset.jpg">
+<img id="fall" alt="A wooden hut beside a river under snowy mountains at sunset" src="s-sunset.webp" loading="lazy">
 <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" role="img" aria-label="A living winter valley: a wooden hut with smoke, a river, mountains and wildlife, changing with the time of day and weather"></canvas>
 <canvas id="xf" aria-hidden="true"></canvas><canvas id="blm" aria-hidden="true"></canvas><div id="grade"></div><div id="veil"></div><div id="tvc" hidden></div><div id="dark"></div>
 <div class="ui top"><nav aria-label="Main"><a href="/">Choose valley</a><a href="#make">Create</a><a href="#day">Days</a><a href="#lands">Places</a><a href="#moon">Moon</a><a href="#listen">Sounds</a><a href="#life">Wildlife</a></nav>
@@ -146,7 +149,7 @@ button:hover>img{filter:brightness(1.12)}
 <style>
 #life{background:linear-gradient(#e9f1fc,#c5d7f0);color:#0a1a40}
 .life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px;margin-top:30px}
-.life canvas{width:100%;aspect-ratio:1.25}.life p{margin:.35em 0 0}.seen h3::after{content:'✓';color:#1f7a4d;margin-left:8px;font-family:sans-serif;font-size:.8em}.life .sz{font-weight:700;color:#22407a}#life .lead{color:#22407a}
+.life img{width:100%;height:auto}.life canvas{width:100%;aspect-ratio:1.25}.life p{margin:.35em 0 0}.seen h3::after{content:'✓';color:#1f7a4d;margin-left:8px;font-family:sans-serif;font-size:.8em}.life .sz{font-weight:700;color:#22407a}#life .lead{color:#22407a}
 @media(max-width:900px){.life{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.life h3{font-size:22px}.life p{font-size:16px;line-height:1.4}}
 footer{background:#c5d7f0;color:#0a1a40;padding:10px max(5vw,16px) 90px}footer .in{border-top:1px solid #0a1a4040;padding-top:22px;display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
 footer a{min-height:44px;display:flex;align-items:center;font-weight:700}
@@ -971,6 +974,22 @@ void main(){vec2 f=gl_FragCoord.xy,q=Q(f);vec4 A,B;at(f,A,B);vec3 c;
             G[q] = Math.min(d, e) - t * t * p.k * 0.25;
           }
     }
+    const LC = new Map(),
+      near = (i, j, k) => {
+        const a = i >> 2,
+          b = j >> 2,
+          c = k >> 2,
+          t = a + nx * (b + ny * c);
+        let L = LC.get(t);
+        if (!L) {
+          const x = lo[0] + (a * 4 + 2) * h,
+            y = lo[1] + (b * 4 + 2) * h,
+            z = lo[2] + (c * 4 + 2) * h;
+          L = P.filter((p) => pd(p, x, y, z) < 0.31 + p.k + h * 4);
+          LC.set(t, L);
+        }
+        return L;
+      };
     const M = new Int32Array(nx * ny * nz).fill(-1),
       C = [];
     for (let i = 0; i < 8; i++) C.push([i & 1, (i >> 1) & 1, (i >> 2) & 1]);
@@ -979,10 +998,12 @@ void main(){vec2 f=gl_FragCoord.xy,q=Q(f);vec4 A,B;at(f,A,B);vec3 c;
     for (let k = 0; k < nz - 1; k++)
       for (let j = 0; j < ny - 1; j++)
         for (let i = 0; i < nx - 1; i++) {
-          const g = C.map((c) => G[id(i + c[0], j + c[1], k + c[2])]);
+          const s0 = id(i, j, k);
           let s = 0;
-          for (const v of g) s += v < 0;
+          for (let a = 0; a < 8; a++) s += G[s0 + (a & 1) + ((a >> 1) & 1) * nx + (a >> 2) * nx * ny] < 0;
           if (!s || s === 8) continue;
+          const g = C.map((c) => G[id(i + c[0], j + c[1], k + c[2])]),
+            PL = near(i, j, k);
           let x = 0,
             y = 0,
             z = 0,
@@ -997,7 +1018,7 @@ void main(){vec2 f=gl_FragCoord.xy,q=Q(f);vec4 A,B;at(f,A,B);vec3 c;
             }
           let p = [lo[0] + (i + x / n) * h, lo[1] + (j + y / n) * h, lo[2] + (k + z / n) * h];
           const e = 0.012,
-            D = (a, b, c) => sdf(P, p[0] + a, p[1] + b, p[2] + c);
+            D = (a, b, c) => sdf(PL, p[0] + a, p[1] + b, p[2] + c);
           let q = [D(e, 0, 0) - D(-e, 0, 0), D(0, e, 0) - D(0, -e, 0), D(0, 0, e) - D(0, 0, -e)],
             l = Math.hypot(...q) || 1;
           q = q.map((v) => v / l);
@@ -1005,14 +1026,14 @@ void main(){vec2 f=gl_FragCoord.xy,q=Q(f);vec4 A,B;at(f,A,B);vec3 c;
           p = p.map((v, m) => v - q[m] * d0);
           let ao = 0;
           for (let m = 1; m < 5; m++)
-            ao += (m * 0.05 - sdf(P, p[0] + q[0] * m * 0.05, p[1] + q[1] * m * 0.05, p[2] + q[2] * m * 0.05)) * (1.1 / m);
+            ao += (m * 0.05 - sdf(PL, p[0] + q[0] * m * 0.05, p[1] + q[1] * m * 0.05, p[2] + q[2] * m * 0.05)) * (1.1 / m);
           ao = cl(1 - ao * 1.5, 0.25, 1);
-          const ds = P.map((w) => pd(w, ...p)),
+          const ds = PL.map((w) => pd(w, ...p)),
             mn = Math.min(...ds);
           let c = [0, 0, 0],
             W = 0;
           const bw = {};
-          P.forEach((w, m) => {
+          PL.forEach((w, m) => {
             const f = Math.exp(-(ds[m] - mn) / 0.028);
             for (let u = 0; u < 3; u++) c[u] += w.c[u] * f;
             W += f;
@@ -2353,33 +2374,56 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
  vec4 D=texture(d,u);if(leaf>.01&&D.a>.05){float th=D.z/D.a,v=smoothstep(.2,.6,D.a)*smoothstep(th-.04,th+.04,leaf);vec3 n=normalize(un(D.xy/D.a));vec3 k=mix(lc,lc2,fract(th*7.3))*(.72+.5*fract(th*3.1));vec3 l=shine(k,n,.95,.55);o=mix(o,l,v);al=max(al,v);}
  vec4 S=texture(c,u);if(S.a>.05){float th=S.z/S.a,v=smoothstep(.15,.6,S.a)*smoothstep(th-.07,th+.07,sn);vec3 n=normalize(un(S.xy/S.a));o=mix(o,shine(vec3(.93,.955,1.),n,.72+.3*n.y,.4),v);al=max(al,v);}
  O=vec4(o,1)*al;}`;
+  const lazyProg = (g, src, at) => {
+    // compiled in the background where the browser can
+    const p = g.createProgram(),
+      hs = src.map(([t, s]) => {
+        const h = g.createShader(t);
+        g.shaderSource(h, s);
+        g.compileShader(h);
+        g.attachShader(p, h);
+        return h;
+      });
+    at.forEach((a, i) => g.bindAttribLocation(p, i, a));
+    g.linkProgram(p);
+    const ex = g.getExtension('KHR_parallel_shader_compile');
+    let U = null;
+    return {
+      p,
+      done: () => !ex || !!U || g.getProgramParameter(p, ex.COMPLETION_STATUS_KHR),
+      get U() {
+        if (!U) {
+          if (!g.getProgramParameter(p, g.LINK_STATUS))
+            console.error(g.getProgramInfoLog(p), ...hs.map((h) => g.getShaderInfoLog(h)));
+          U = {};
+          const n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS);
+          for (let i = 0; i < n; i++) {
+            const a = g.getActiveUniform(p, i).name;
+            U[a.replace('[0]', '')] = g.getUniformLocation(p, a);
+          }
+        }
+        return U;
+      },
+    };
+  };
   const AH = 1536,
     R3 = (() => {
       const cv = mk(2048, AH),
         g = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
       if (!g) return null;
-      const pg = (v, f, at) => {
-        const p = g.createProgram();
-        for (const [t, s] of [
-          [g.VERTEX_SHADER, v],
-          [g.FRAGMENT_SHADER, f],
-        ]) {
-          const h = g.createShader(t);
-          g.shaderSource(h, s);
-          g.compileShader(h);
-          if (!g.getShaderParameter(h, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(h));
-          g.attachShader(p, h);
-        }
-        at.forEach((a, i) => g.bindAttribLocation(p, i, a));
-        g.linkProgram(p);
-        const U = {},
-          n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS);
-        for (let i = 0; i < n; i++) {
-          const a = g.getActiveUniform(p, i).name.replace('[0]', '');
-          U[a] = g.getUniformLocation(p, a);
-        }
-        return { p, U };
-      };
+      const all = [],
+        pg = (v, f, at) => {
+          const q = lazyProg(
+            g,
+            [
+              [g.VERTEX_SHADER, v],
+              [g.FRAGMENT_SHADER, f],
+            ],
+            at,
+          );
+          all.push(q);
+          return q;
+        };
       const bp = pg(BV, BF, ['P', 'N', 'C', 'M', 'W']),
         tp = pg(TVS, TF, ['p']),
         qv = g.createVertexArray();
@@ -2684,7 +2728,7 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
           a.t = null;
         }
       };
-      return { req, flush, tree, drop, mesh, ctx: (c) => (octx = c), cv };
+      return { ready: () => all.every((q) => q.done()), req, flush, tree, drop, mesh, ctx: (c) => (octx = c), cv };
     })();
   // ---------- trees grown in 3D, stored as surfaces ----------
   function grow(kind, seed) {
@@ -4102,28 +4146,15 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
     gw = 0,
     gh = 0,
     ql = 1;
-  const prog = (fs) => {
-    const p = gl.createProgram();
-    for (const [t, s] of [
-      [gl.VERTEX_SHADER, VS],
-      [gl.FRAGMENT_SHADER, fs],
-    ]) {
-      const h = gl.createShader(t);
-      gl.shaderSource(h, s);
-      gl.compileShader(h);
-      if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h));
-      gl.attachShader(p, h);
-    }
-    gl.bindAttribLocation(p, 0, 'p');
-    gl.linkProgram(p);
-    const U = {},
-      n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-    for (let i = 0; i < n; i++) {
-      const a = gl.getActiveUniform(p, i).name;
-      U[a.replace('[0]', '')] = gl.getUniformLocation(p, a);
-    }
-    return { p, U };
-  };
+  const prog = (fs) =>
+    lazyProg(
+      gl,
+      [
+        [gl.VERTEX_SHADER, VS],
+        [gl.FRAGMENT_SHADER, fs],
+      ],
+      ['p'],
+    );
   function initGL() {
     pg = prog(GEO);
     pl = prog(LIT);
@@ -4185,7 +4216,8 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
       N: Math.ceil(v.gw / s) * Math.ceil(v.gh / s),
       t: okGL ? target(v.gw, v.gh) : null,
       art: i === gi && art.length ? art : [],
-      warm: [...new Set([...POOL[REG[i].id], ...HERDS[REG[i].id]])],
+      warm: cur ? [] : ['hut' + (REG[i].red ? '+red' : '')],
+      next: [...new Set([...POOL[REG[i].id], ...HERDS[REG[i].id]])].flatMap((k) => (SX[k]?.an ? [k, k + '+doe'] : [k])),
     };
   }
   function pump() {
@@ -4217,9 +4249,7 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
       return;
     }
     if (j.warm.length && R3) {
-      const k = j.warm.pop();
-      R3.mesh(k);
-      if (SX[k]?.an) R3.mesh(k + '+doe');
+      R3.mesh(j.warm.pop());
       return;
     }
     if (!j.hold || u >= 2) commit();
@@ -4241,6 +4271,8 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
     oc.width = Math.round(W * D);
     oc.height = Math.round(Hh * D);
     hutC = null;
+    later.length = 0;
+    later.push(...j.next);
     gi = j.i;
     G = REG[gi];
     art = j.art;
@@ -5464,26 +5496,35 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
     qn = 0,
     fc = 0;
   // slower devices get a lighter picture, swapped in unseen
+  const later = [];
   function tuneQuality(raw) {
-    if (!playing || shot || job || !cur || document.hidden || scrollY > Hh * 0.3 || raw > 900) {
+    if (!playing || shot || job || !cur || document.hidden || scrollY > Hh * 0.3 || (later.length && raw < 120)) {
       qn = 0;
       return;
     }
-    qe += (raw - qe) * 0.04;
-    if (++qn > 45 && qe > 31 && ql > 0.3) {
-      ql *= 0.62;
+    if (raw > 5000) return;
+    qe += (Math.min(raw, 900) - qe) * (raw > 120 ? 0.2 : 0.04);
+    if (++qn > (qe > 90 ? 12 : 45) && qe > 31 && ql > 0.12) {
+      ql *= cl(26 / qe, 0.3, 0.62);
       qn = 0;
       qe = 16;
       prepare(gi, { pace: 1 });
-    }
+    } else if (qn > 40 && qe > 210 && !force) goLite(true);
   }
+  let ready = false;
   function frame(now) {
+    if (liteOn) return;
     requestAnimationFrame(frame);
     const raw = now - last;
     last = now;
     if (shot) return;
+    if (!ready) {
+      if (!pg.done() || !pl.done() || !R3.ready()) return;
+      ready = true;
+    }
     tuneQuality(raw);
     tick(playing ? Math.min(0.05, raw / 1000 || 0) : 0);
+    if (cur && !job && later.length && fc % 6 === 0) R3.mesh(later.shift());
   }
   let camT = '';
   const camera = () => {
@@ -5911,7 +5952,7 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
   ];
   $('stages').innerHTML = SH.map(
     (s) =>
-      `<button data-u="${s[1]}"><img src="s-${s[0]}.jpg" alt="" width="800" height="500"><h3>${s[2]}</h3><p>${s[3]}</p></button>`,
+      `<button data-u="${s[1]}"><img src="s-${s[0]}.webp" alt="" width="800" height="500" loading="lazy"><h3>${s[2]}</h3><p>${s[3]}</p></button>`,
   ).join('');
   $('stages').onclick = (e) => {
     const b = e.target.closest('button');
@@ -5928,7 +5969,7 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
   };
   $('regions').innerHTML = REG.map(
     (r, i) =>
-      `<button data-i="${i}"><img src="r-${r.id}.jpg" alt="" width="960" height="600" loading="lazy"><h3>${r.n}</h3><p>${r.d}</p></button>`,
+      `<button data-i="${i}"><img src="r-${r.id}.webp" alt="" width="960" height="600" loading="lazy"><h3>${r.n}</h3><p>${r.d}</p></button>`,
   ).join('');
   $('regions').onclick = (e) => {
     const b = e.target.closest('button');
@@ -6037,9 +6078,9 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
   };
   $('fauna').innerHTML = FA.map(
     (f) =>
-      `<div><canvas data-k="${f[0]}" role="img" aria-label="3D model of ${f[1]}"></canvas><h3>${f[1]}</h3><p class="sz">${SZ[f[0]]}</p><p>${f[2]}</p></div>`,
+      `<div><img src="a-${f[0]}.webp" data-k="${f[0]}" alt="3D model of a ${f[1].toLowerCase()}" width="640" height="512" loading="lazy"><h3>${f[1]}</h3><p class="sz">${SZ[f[0]]}</p><p>${f[2]}</p></div>`,
   ).join('');
-  function fauna() {
+  function fauna(list) {
     const L = {
       sun: [0.92, 0.85, 0.76],
       moon: [0, 0, 0],
@@ -6049,12 +6090,10 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
       sunL: nrm([-0.55, 0.62, -0.56]),
       moonL: [0, 1, 0],
     };
-    document.querySelectorAll('#fauna canvas').forEach((c, i) => {
-      const w = c.clientWidth,
+    list.forEach(([k, c], i) => {
+      const w = 320,
         h = w / 1.25,
-        k = c.dataset.k,
-        d = Math.min(2, devicePixelRatio || 1);
-      if (!w) return;
+        d = 2;
       c.width = w * d;
       c.height = h * d;
       const g = c.getContext('2d');
@@ -6874,26 +6913,112 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
         if (job && !job.hold) prepare(job.i, { apply: job.apply });
         else prepare(gi);
         chart();
-        fauna();
       }
       need = true;
     }, 250);
   });
-  if (okGL) {
-    gc.addEventListener('webglcontextlost', (e) => {
-      e.preventDefault();
-      cur = job = null;
-    });
-    gc.addEventListener('webglcontextrestored', () => {
-      initGL();
-      prepare(gi);
-    });
-    initGL();
-  } else {
-    $('fall').style.display = 'block';
-    $('stage').textContent = 'A still picture: this browser cannot draw the live scene';
-    oc.style.display = gc.style.display = 'none';
+  // ---------- picture version: for computers whose browser has no usable 3D graphics (remote desktops, virtual machines, acceleration switched off) ----------
+  let liteOn = false;
+  function lite(L, slow) {
+    // L: [picture, title, group key, hour 0-1, rain, wind, snow]
+    if (liteOn) return;
+    liteOn = true;
+    cur = job = null;
+    document.body.classList.add('lite');
+    $('veil').style.opacity = 0;
+    $('fall').remove();
+    const im = [0, 1].map(() => {
+        const i = document.createElement('img');
+        i.className = 'shot';
+        i.alt = '';
+        hero.prepend(i);
+        return i;
+      }),
+      q = document.createElement('p');
+    let n = -1,
+      k = 0,
+      left = 0;
+    q.className = 'why';
+    q.innerHTML =
+      (slow ? 'This computer has no fast 3D graphics available' : 'This browser has 3D graphics switched off') +
+      ', so you are seeing the picture version. For the living scene, switch on <b>graphics acceleration</b> in the browser’s System settings and restart it, or use a phone or another computer.' +
+      (slow ? ' <a href="?live">Try the living scene anyway</a>' : '');
+    $('stage').parentElement.after(q);
+    const show = (i) => {
+      n = (i + L.length) % L.length;
+      const s = L[n],
+        a = im[(k ^= 1)],
+        b = im[k ^ 1],
+        f = new Image();
+      left = 16;
+      f.onload = () => {
+        a.src = f.src;
+        a.style.animation = 'none';
+        void a.offsetWidth;
+        a.style.animation = '';
+        a.classList.add('on');
+        b.classList.remove('on');
+        $('stage').textContent = s[1];
+      };
+      f.src = innerWidth < 700 ? s[0].replace(/(l-.*)\.webp/, '$1-s.webp') : s[0];
+      u = s[3];
+      sky();
+      Object.assign(st, { rain: s[4] || 0, wet: s[4] || 0, wind: s[5] ?? 0.2 });
+      if (s[6] != null) st.snowing = s[6];
+      if (au) au.set(st, li.day);
+      new Image().src = L[(n + 1) % L.length][0];
+    };
+    const go = (key) => {
+      const i = L.findIndex((s) => s[2] === key);
+      if (i >= 0) show(i);
+      up();
+    };
+    $('next').onclick = () => show(n + 1 + ((Math.random() * (L.length - 1)) | 0));
+    for (const [id, d] of [
+      ['stages', 's'],
+      ['regions', 'r'],
+      ['seas', 'y'],
+    ])
+      if ($(id))
+        $(id).onclick = (e) => {
+          const b = e.target.closest('button');
+          if (b) go(d + [...$(id).children].indexOf(b));
+        };
+    if (!playing) $('play').click();
+    setInterval(() => {
+      T += 1;
+      TV.tick(1);
+      if (TV.on) $('tvc').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (playing && !TV.slept && !document.hidden && --left <= 0) show(n + 1);
+    }, 1000);
+    show(0);
   }
+  // a machine that draws 3D on its processor is recognised by name; a slow one by its frame rate
+  const softGL = (() => {
+    try {
+      const e = gl?.getExtension('WEBGL_debug_renderer_info');
+      return /swiftshader|llvmpipe|software|basic render|softpipe|warp/i.test(
+        e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : '',
+      );
+    } catch (e) {
+      return false;
+    }
+  })();
+  const goLite = (slow) =>
+    lite(
+      [
+        ...SH.map((q, i) => [
+          `l-${q[0]}.webp`,
+          q[2],
+          's' + i,
+          q[1] / 2 >= 1 ? 0.99 : q[1] % 2,
+          0,
+          { storm: 0.95, quiet: 0.05 }[q[0]] ?? 0.15,
+        ]),
+        ...REG.map((r, i) => [`r-${r.id}.webp`, r.n, 'r' + i, 0.42]),
+      ],
+      slow,
+    );
   window.claude?.hot?.snapshot?.(() => ({ u, gi, night }));
   {
     const d = window.claude?.hot?.data;
@@ -6906,12 +7031,34 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
   ({ W, Hh, D, F, HOR, HW } = viewSize());
   sky();
   snowSize();
-  prepare(gi, { pace: 8 });
   chart();
-  fauna();
   marks();
-  requestAnimationFrame(frame);
+  const force = /[?&]live\b/.test(location.search);
+  if (okGL && softGL && !window.PX && !force) goLite(true);
+  else if (okGL) {
+    if (softGL && !window.PX) ql = 0.2;
+    gc.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      cur = job = null;
+      setTimeout(() => {
+        if (!cur && !job && gl.isContextLost()) goLite();
+      }, 8000);
+    });
+    gc.addEventListener('webglcontextrestored', () => {
+      initGL();
+      prepare(gi);
+    });
+    initGL();
+    prepare(gi, { pace: 8 });
+    requestAnimationFrame(frame);
+  } else goLite();
   window.valley = {
+    bake() {
+      const L = FA.map((f) => [f[0], mk(10, 10)]);
+      fauna(L);
+      return L.map(([k, c]) => ['a-' + k, c.toDataURL('image/webp', 0.86)]);
+    },
+    lite: (v) => goLite(v),
     trees: () => trees,
     wind: (v) => {
       KEY = KEY.map((k) => {

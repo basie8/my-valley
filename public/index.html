@@ -29,18 +29,19 @@ h1,h2{font-family:Alegreya,Georgia,serif;font-weight:500;margin:0;line-height:1}
 .t p{margin:.45em 0 0;max-width:34ch;font-size:clamp(17px,1.5vw,21px)}
 .now{font-variant-numeric:tabular-nums;font-weight:500}
 .go{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:0 26px;border-radius:24px;background:var(--a);color:#15100a;font-weight:700;text-shadow:none}
-header{position:absolute;z-index:3;left:0;right:0;top:0;padding:max(18px,3.4vh) 20px 60px;text-align:center;pointer-events:none;background:linear-gradient(#0008,#0000);text-shadow:0 1px 12px #000a}
+header{position:absolute;z-index:3;left:0;right:0;top:0;padding:max(16px,2.6vh) 20px 60px;text-align:center;pointer-events:none;background:linear-gradient(#0008,#0000);text-shadow:0 1px 12px #000a}
 h1{font-size:clamp(25px,2.7vw,40px)}
 canvas{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;min-height:480px;z-index:2;pointer-events:none}
+.wait{margin:.5em auto 0;max-width:46ch;font-size:clamp(15px,1.3vw,18px);line-height:1.35}.busy .go::before{content:'';width:16px;height:16px;margin-right:10px;border:3px solid #15100a40;border-top-color:#15100a;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
 header a{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:500;text-underline-offset:5px}
 #about{padding:clamp(56px,8vw,110px) max(5vw,20px);background:#14181c;color:#e9e6df}#about>div{max-width:1100px;margin:auto}#about h2{font-size:clamp(32px,4.4vw,52px)}#about h3{font:500 26px/1.15 Alegreya,Georgia,serif;margin:0}#about p{max-width:62ch;margin:.6em 0 0}.lead{font-size:21px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:44px 48px;margin-top:48px}#about a{color:#ffc987;text-underline-offset:4px}.n p{border-top:1px solid #ffffff30;padding-top:14px}
 .v:focus-visible{outline:4px solid #fff;outline-offset:-8px}
 @media (hover:hover){.v:hover,.v:focus-visible{flex-grow:1.45}.v:hover img,.v:focus-visible img{transform:scale(1.04)}}
 @media (max-aspect-ratio:1/1){main{flex-direction:column}.v img{object-position:50% 64%}.t{padding-bottom:clamp(16px,2.6vh,40px)}.t h2{font-size:clamp(38px,11vw,72px)}.t p{max-width:40ch}.go{margin-top:12px}}
-@media (max-height:640px){.t p.d{display:none}}
+@media (max-height:640px){.t p.d{display:none}}@media (max-aspect-ratio:1/1){.t p.d{display:none}}
 @media (prefers-reduced-motion:reduce){.v,.v img{transition:none}canvas{display:none}}
 </style></head><body>
-<header><h1>Choose your valley</h1><a href="#about">What is this?</a></header>
+<header><h1>Choose your valley</h1><p class="wait">Each valley is drawn in live 3D. Loading time depends on the speed of your computer, so please be patient after you choose.</p><a href="#about">What is this?</a></header>
 <main>
 <a class="v b" href="/bushveld/" data-z="Africa/Johannesburg" data-k="b" data-h="5.2,6.8,17,18.9"><div class="t"><h2>The Bushveld</h2><p class="d">Elephants under the marula, storms over the plain, and a fire in the boma after dark.</p><p class="now" hidden></p><span class="go">Enter the bushveld</span></div></a>
 <a class="v w" href="/winter/" data-z="America/Edmonton" data-k="w" data-h="7.6,9.2,15.6,17.4"><div class="t"><h2>The Winter Valley</h2><p class="d">A wooden hut by the river, snow that builds and melts, and northern lights over the peaks.</p><p class="now" hidden></p><span class="go">Enter the winter valley</span></div></a>
@@ -64,8 +65,10 @@ header a{pointer-events:auto;display:inline-flex;align-items:center;min-height:4
 const P=[...document.querySelectorAll('.v')],NAME={b:'Kruger National Park',w:'the Canadian Rockies'};
 function light(){for(const p of P){let h=12,s='';try{s=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:p.dataset.z}).format(new Date());const[a,b]=s.split(':');h=+a+b/60}catch(e){s=''}
 const[a,b,c,d]=p.dataset.h.split(',').map(Number),k=h<a||h>=d?'night':h<b||h>=c?'dusk':'day',n=p.querySelector('.now');if(s){n.hidden=false;n.textContent=`It is ${s} in ${NAME[p.dataset.k]}`}
-if(p.dataset.on===k)continue;p.dataset.on=k;const i=new Image();i.alt='';i.decoding='async';i.onload=()=>{p.prepend(i);i.offsetWidth;const old=p.querySelectorAll('img.on');i.classList.add('on');setTimeout(()=>old.forEach(o=>o.remove()),1300)};i.src=`/img/${p.dataset.k}-${k}.jpg`}}
+if(p.dataset.on===k)continue;p.dataset.on=k;const i=new Image();i.alt='';i.decoding='async';i.onload=()=>{p.prepend(i);i.offsetWidth;const old=p.querySelectorAll('img.on');i.classList.add('on');setTimeout(()=>old.forEach(o=>o.remove()),1300)};i.src=`/img/${p.dataset.k}-${k}${Math.max(p.clientWidth,p.clientHeight)*Math.min(2,devicePixelRatio||1)>900?'':'-s'}.webp`}}
 light();setInterval(light,2e4);
+// say that it is on its way as soon as a valley is chosen
+for(const p of P){const g=p.querySelector('.go'),t=g.textContent;p.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;p.classList.add('busy');g.textContent='Loading, please wait'});addEventListener('pageshow',()=>{p.classList.remove('busy');g.textContent=t})}
 // snow falls on the winter side; dust and sparks drift on the bushveld side
 const c=document.getElementById('air'),x=c.getContext('2d');let W,H,D,tall,F=[];
 function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;tall=W<=H;const n=Math.min(150,W*H/6500|0);F=Array.from({length:n},(_,i)=>({s:i%4?1:0,u:Math.random(),v:Math.random(),r:Math.random(),p:Math.random()*6.3}))}

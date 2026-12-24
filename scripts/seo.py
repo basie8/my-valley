@@ -84,7 +84,7 @@ def main():
     f = R / 'index.html'; f.write_text(head(f.read_text(), ''))
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for k in PG:
-        d = R / k if k else R / 'img'; im = sorted(p.relative_to(R).as_posix() for p in d.glob('*.jpg'))
+        d = R / k if k else R / 'img'; im = sorted(p.relative_to(R).as_posix() for p in [*d.glob('*.webp'), *d.glob('share*.jpg')] if not p.stem.endswith('-s'))
         x.append(f'<url><loc>{B}/{k + "/" if k else ""}</loc><lastmod>{TODAY}</lastmod>' + ''.join(f'<image:image><image:loc>{B}/{i}</image:loc></image:image>' for i in im) + '</url>')
     (R / 'sitemap.xml').write_text('\n'.join(x) + '\n</urlset>\n')
     o = ['# My Valley', '', '> ' + PG['']['desc'], '', 'Free to use, no account, nothing to install. Needs a browser with 3D graphics (WebGL 2).', '', '## Pages', '']
