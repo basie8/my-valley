@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My valley: the bushveld or the winter valley</title>
+<meta name="description" content="Two living landscapes that never stop changing. Choose the South African bushveld or the winter valley.">
+<meta property="og:title" content="My valley"><meta property="og:description" content="Two living landscapes. Choose the bushveld or the winter valley."><meta property="og:type" content="website"><meta property="og:image" content="/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14181c"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="prefetch" href="/bushveld/"><link rel="prefetch" href="/winter/">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#14181c;color:#fff;font:400 18px/1.45 'Alegreya Sans',Candara,sans-serif;overflow:hidden}
+main{display:flex;height:100vh;height:100svh;min-height:480px}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:500;margin:0;line-height:1}
+.v{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;color:inherit;text-decoration:none;transition:flex-grow .9s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column;justify-content:flex-end}
+.v img{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:50% 72%;opacity:0;transition:opacity 1.2s,transform 6s ease-out}
+.v img.on{opacity:1}
+.v::after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 45%,var(--s) 100%)}
+.b{--s:#1c1006d0;--a:#f2a33a}.w{--s:#061230d0;--a:#a9d0ff}
+.t{position:relative;z-index:2;padding:0 clamp(20px,4vw,64px) clamp(24px,6vh,72px);text-shadow:0 1px 14px #0009}
+.t h2{font-size:clamp(40px,6vw,92px)}
+.t p{margin:.45em 0 0;max-width:34ch;font-size:clamp(17px,1.5vw,21px)}
+.now{font-variant-numeric:tabular-nums;font-weight:500}
+.go{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:0 26px;border-radius:24px;background:var(--a);color:#15100a;font-weight:700;text-shadow:none}
+header{position:absolute;z-index:3;left:0;right:0;top:0;padding:max(18px,3.4vh) 20px 60px;text-align:center;pointer-events:none;background:linear-gradient(#0008,#0000);text-shadow:0 1px 12px #000a}
+h1{font-size:clamp(25px,2.7vw,40px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.v:focus-visible{outline:4px solid #fff;outline-offset:-8px}
+@media (hover:hover){.v:hover,.v:focus-visible{flex-grow:1.45}.v:hover img,.v:focus-visible img{transform:scale(1.04)}}
+@media (max-aspect-ratio:1/1){main{flex-direction:column}.v img{object-position:50% 64%}.t{padding-bottom:clamp(16px,2.6vh,40px)}.t h2{font-size:clamp(38px,11vw,72px)}.t p{max-width:40ch}.go{margin-top:12px}}
+@media (max-height:640px){.t p.d{display:none}}
+@media (prefers-reduced-motion:reduce){.v,.v img{transition:none}canvas{display:none}}
+</style></head><body>
+<header><h1>Choose your valley</h1></header>
+<main>
+<a class="v b" href="/bushveld/" data-z="Africa/Johannesburg" data-k="b" data-h="5.2,6.8,17,18.9"><div class="t"><h2>The Bushveld</h2><p class="d">Elephants under the marula, storms over the plain, and a fire in the boma after dark.</p><p class="now" hidden></p><span class="go">Enter the bushveld</span></div></a>
+<a class="v w" href="/winter/" data-z="America/Edmonton" data-k="w" data-h="7.6,9.2,15.6,17.4"><div class="t"><h2>The Winter Valley</h2><p class="d">A wooden hut by the river, snow that builds and melts, and northern lights over the peaks.</p><p class="now" hidden></p><span class="go">Enter the winter valley</span></div></a>
+</main>
+<canvas id="air" aria-hidden="true"></canvas>
+<script>
+// each side shows its valley in the light it has right now, by the clock at Kruger and in the Canadian Rockies
+const P=[...document.querySelectorAll('.v')],NAME={b:'Kruger National Park',w:'the Canadian Rockies'};
+function light(){for(const p of P){let h=12,s='';try{s=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:p.dataset.z}).format(new Date());const[a,b]=s.split(':');h=+a+b/60}catch(e){s=''}
+const[a,b,c,d]=p.dataset.h.split(',').map(Number),k=h<a||h>=d?'night':h<b||h>=c?'dusk':'day',n=p.querySelector('.now');if(s){n.hidden=false;n.textContent=`It is ${s} in ${NAME[p.dataset.k]}`}
+if(p.dataset.on===k)continue;p.dataset.on=k;const i=new Image();i.alt='';i.decoding='async';i.onload=()=>{p.prepend(i);i.offsetWidth;const old=p.querySelectorAll('img.on');i.classList.add('on');setTimeout(()=>old.forEach(o=>o.remove()),1300)};i.src=`/img/${p.dataset.k}-${k}.jpg`}}
+light();setInterval(light,2e4);
+// snow falls on the winter side; dust and sparks drift on the bushveld side
+const c=document.getElementById('air'),x=c.getContext('2d');let W,H,D,tall,F=[];
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;tall=W<=H;const n=Math.min(150,W*H/6500|0);F=Array.from({length:n},(_,i)=>({s:i%4?1:0,u:Math.random(),v:Math.random(),r:Math.random(),p:Math.random()*6.3}))}
+size();addEventListener('resize',size);let last=0;
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(function f(t){requestAnimationFrame(f);const d=Math.min(.05,(t-last)/1e3);last=t;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);const R=P.map(p=>p.getBoundingClientRect()),night=P[0].dataset.on==='night';
+for(const q of F){const b=R[q.s],z=.4+q.r;if(q.s){q.v+=d*z*.05;q.u+=d*(.008*Math.sin(t/1700+q.p)+.006);x.fillStyle=`rgba(255,255,255,${.35+.5*q.r})`}else{q.v-=d*z*.03;q.u+=d*(.016+.01*Math.sin(t/900+q.p));x.fillStyle=night?`rgba(255,${150+60*q.r|0},70,${.35+.4*Math.sin(t/300+q.p)**2})`:`rgba(255,226,170,${.18+.25*q.r})`}
+q.u-=Math.floor(q.u);q.v-=Math.floor(q.v);x.beginPath();x.arc(b.left+q.u*b.width,b.top+q.v*b.height,q.s?.8+q.r*1.9:.7+q.r*.9,0,6.3);x.fill()}});
+</script></body></html>

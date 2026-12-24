@@ -1,0 +1,12 @@
+# My valley
+
+Two living landscapes and a front page to choose between them. The whole site is in `public/` (no build step).
+
+- `/` front page
+- `/bushveld/` The Bushveld, a South African safari valley
+- `/winter/` The Winter Valley
+
+Every push to `main` deploys to Cloudflare Pages (project `my-valley`) through `.github/workflows/deploy.yml`.
+It needs one repository secret, `CLOUDFLARE_API_TOKEN_VALLEY`, with Account > Cloudflare Pages: Edit.
+
+Sound credits are in the footer of each valley. Fonts: Alegreya and Alegreya Sans (SIL Open Font License).
