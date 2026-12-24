@@ -6831,6 +6831,7 @@ void main(){vec2 u=vec2(q.x,1.-q.y);vec4 A=texture(a,u);vec3 o=vec3(0);float al=
     initGL();
   } else {
     $('fall').style.display = 'block';
+    $('stage').textContent = 'A still picture: this browser cannot draw the live scene';
     oc.style.display = gc.style.display = 'none';
   }
   window.claude?.hot?.snapshot?.(() => ({ u, gi, night }));

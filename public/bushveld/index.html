@@ -9534,6 +9534,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     initGL();
   } else {
     $('fall').style.display = 'block';
+    $('stage').textContent = 'A still picture: this browser cannot draw the live scene';
     oc.style.display = gc.style.display = 'none';
   }
   ({ W, Hh, D, F, HOR, HW, OX } = viewSize(gi, false));
