@@ -88,7 +88,7 @@ button:hover>img{filter:brightness(1.12)}
 footer{background:#f3ecd9;color:var(--ink);padding:10px max(5vw,16px) 90px}footer .in{border-top:1px solid #10242c40;padding-top:22px;display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
 footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer details{flex:1 0 100%}footer summary{min-height:44px;cursor:pointer;font-weight:700}
 #fall{display:none!important}.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s ease-in-out;animation:drift 22s ease-out both}.shot.on{opacity:1}@keyframes drift{to{transform:scale(1.07)}}.why{display:none}
-.lite .hero>canvas,.lite #time,.lite #pace,.lite #photo,.lite #fireside,.lite #make,.lite #moon,.lite #chart,.lite #chart~*,.lite #day h3:has(+p+#chart),.lite p:has(+#chart),.lite h3:has(+#chart),.lite #turn,.lite #nows,.lite .top p,.lite nav a[href="#make"],.lite nav a[href="#moon"],.lite #r1,.lite #r2,.lite #r3{display:none!important}
+.lite .hero>canvas,.lite #time,.lite #pace,.lite #photo,.lite #make,.lite #moon,.lite #chart,.lite #chart~*,.lite #day h3:has(+p+#chart),.lite p:has(+#chart),.lite h3:has(+#chart),.lite #turn,.lite #nows,.lite .top p,.lite nav a[href="#make"],.lite nav a[href="#moon"],.lite #r1,.lite #r2,.lite #r3{display:none!important}
 .why a{position:relative;z-index:6;pointer-events:auto}.lite .why{display:block;pointer-events:auto;max-width:70ch;margin:2px 0 12px;font-size:16px;line-height:1.4}.why a{text-underline-offset:4px;display:inline-block;padding:6px 0}.quiet .why{display:none}
 #when{background:var(--deep)}.cal{display:grid;grid-template-columns:minmax(170px,1.6fr) repeat(12,minmax(0,1fr));gap:7px 3px;margin-top:28px;align-items:center;font-size:17px}.cal b{font-weight:500}.cal span{text-align:center;color:var(--grass);font-size:15px}.cal i{height:18px;background:#ffffff12}.cal i.a{background:#3f8c9c}.cal i.b{background:var(--sun)}.cal .now{color:var(--sun);font-weight:700}.key{display:flex;gap:8px 26px;flex-wrap:wrap;margin-top:18px;color:var(--grass)}.key i{display:inline-block;width:26px;height:14px;margin-right:8px;vertical-align:-1px}.lite #when{display:block}@media(max-width:700px){.cal{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 3px}.cal b{grid-column:1/-1;margin-top:10px}.cal b:first-child{display:none}.cal i{height:14px}.cal span{font-size:13px}}
 </style></head><body>
@@ -97,10 +97,10 @@ footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer 
 <canvas id="gl" aria-hidden="true"></canvas><canvas id="ov" role="img" aria-label="A living Cape Town beach: breaking waves, Table Mountain, penguins, seals, whales, dolphins and seabirds, changing with the time of day, weather and season"></canvas>
 <canvas id="air" aria-hidden="true"></canvas><canvas id="xf" aria-hidden="true"></canvas><canvas id="blm" aria-hidden="true"></canvas><div id="grade"></div><div id="veil"></div><div id="tvc" hidden></div><div id="dark"></div>
 <div class="ui top"><nav aria-label="Main"><a href="/">Choose valley</a><a href="#make">Create</a><a href="#day">Moments</a><a href="#year">Seasons</a><a href="#lands">Beaches</a><a href="#when">When to look</a><a href="#listen">Sounds</a><a href="#life">Wildlife</a></nav>
-<h1>The Cape shore</h1><p>Leave it open and it keeps changing. Tap an animal, the fire, the sea or the sky.</p></div>
+<h1>The Cape shore</h1><p>Leave it open and it keeps changing. Tap an animal, the sea or the sky.</p></div>
 <div class="ui dock"><div id="note" aria-live="polite"></div><div class="say"><div id="stage" aria-live="polite">Loading the shore</div><span id="r1"></span><span id="r2"></span><span id="r3"></span></div>
 <div class="bar"><input type="range" id="time" min="0" max="2" step="0.001" value="0.7" aria-label="Move through two days">
-<div class="row"><button id="play">Pause</button><button id="pace" aria-label="Pace: calm">Calm</button><button id="next">Surprise<span class="w"> me</span></button><button id="fireside" aria-pressed="false">Fireside</button><button id="sound" aria-pressed="false">Sound</button><button id="hide" aria-label="TV mode">TV</button><button id="photo">Photo</button></div></div></div>
+<div class="row"><button id="play">Pause</button><button id="pace" aria-label="Pace: calm">Calm</button><button id="next">Surprise<span class="w"> me</span></button><button id="sound" aria-pressed="false">Sound</button><button id="hide" aria-label="TV mode">TV</button><button id="photo">Photo</button></div></div></div>
 </header>
 <dialog id="tv" aria-labelledby="tvh"><h3 id="tvh">TV mode</h3><p>Full screen with nothing but the view. Tap or press Escape to come back.</p>
 <p style="margin-bottom:0">Sleep timer. The picture and sound fade out at the end.</p><div class="chips" id="tvt"><button data-m="0" aria-pressed="true">Off</button><button data-m="15">15 min</button><button data-m="30">30 min</button><button data-m="60">1 hour</button><button data-m="120">2 hours</button></div>
@@ -109,8 +109,7 @@ footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer 
 <p class="lead" id="askhow">Say what you want to see. The page picks out the beach, season, hour, weather and moon.</p>
 <form id="ask"><input id="wish" aria-label="Describe a scene" maxlength="300" placeholder="Whales off Hout Bay on a still spring morning" autocomplete="off"><button id="make2">Create it</button></form>
 <p id="askout" aria-live="polite"></p>
-<div class="chips" id="egs"><button>Penguins at Boulders at sunrise</button><button>Tablecloth on Table Mountain on a windy summer afternoon</button><button>Winter storm at Cape Point</button><button>City lights from Blouberg under a full moon</button><button>Sundowners on the deck at Camps Bay</button><button>Bathing huts at Muizenberg in the morning</button><button>Dolphins off Clifton in summer</button></div>
-<h3>The fire</h3><p>Two styles, both with a fire that lights at dusk. Tap the fire to light it or put it out. On real Cape Town beaches fires are not normally allowed, so enjoy this one here.</p><div class="chips" id="bomas"><button data-b="ring" aria-pressed="true">Beach fire: stones, driftwood and lanterns</button><button data-b="deck" aria-pressed="false">Luxury deck: timber, linen and soft lights</button></div>
+<div class="chips" id="egs"><button>Penguins at Boulders at sunrise</button><button>Tablecloth on Table Mountain on a windy summer afternoon</button><button>Winter storm at Cape Point</button><button>City lights from Blouberg under a full moon</button><button>Sunset at Camps Bay in summer</button><button>Bathing huts at Muizenberg in the morning</button><button>Dolphins off Clifton in summer</button></div>
 <h3>Live weather</h3><p>Matches the beach on screen to the real weather there now. Sun height, moon phase and local time are real too, and a real south-easter brings the tablecloth.</p><div class="chips"><button id="live">Mirror the real weather</button></div><p id="liveout" aria-live="polite"></p>
 <h3>Colour mood</h3><div class="chips" id="moods"></div>
 <h3>It learns what you like</h3><p>Scenes you stay with come round more often. Ones you skip come round less. One in five picks is still left to chance. This is kept only in your browser.</p>
@@ -128,8 +127,6 @@ footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer 
 <h3>After the front</h3><p>The rain moves on, a rainbow stands over the bay and long lines of swell keep coming.</p>
 <h3>Flower spring</h3><p>Dunes bright with flowers, and bontebok and ostrich close to the shore.</p>
 <h3>Sunset at Camps Bay</h3><p>The Twelve Apostles glow while the sun goes into the Atlantic.</p>
-<h3>Fire on the sand</h3><p>Driftwood seats, lanterns and the sound of the waves in the dark.</p>
-<h3>Sundowners on the deck</h3><p>Timber, linen and soft lights beside a stone fire bowl.</p>
 <h3>City lights</h3><p>Moonlight on Table Bay and the city shining at the foot of the mountain.</p>
 <h3>The southern sky</h3><p>The Milky Way and the Southern Cross over Cape Point, with the lighthouse turning.</p>
 </div>
@@ -228,8 +225,8 @@ footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer 
 <h3>Caracal</h3><p>About 45 cm at the shoulder</p><p>Lives on the mountain slopes above the city and hunts along the shore after dark.</p>
 <h3>Angulate tortoise</h3><p>About 25 cm long</p><p>Eats sour figs and flowers and rests in the shade of a bush at midday.</p>
 </div></div></section>
-<section class="band" id="use"><div class="in"><h2>Learn, relax or leave it on screen</h2><h3 style="margin-top:30px">For learning</h3><p>Sizes and behaviour for 32 animals of the beach, the rocks and the sea, plants of the dunes, the Marine Big Five, and a calendar of the best months to see each of them for real. Children can tap animals in the scene and tick them off in a field journal.</p><h3 style="margin-top:30px">For relaxing</h3><p>Waves, wind, gulls and a crackling fire follow the weather and the surf. Set the pace to calm, sit by the fire on the sand after dark, and use it for winding down, reading or falling asleep.</p><h3 style="margin-top:30px">As a screensaver</h3><p>Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.</p></div></section>
-<footer><div class="in"><span>The scene is drawn live in your browser. Unless live weather is on, its clock, weather and animals are simulated.</span><a href="#top">Back to the beach</a><a href="/bushveld/">Visit The Bushveld</a><a href="/winter/">Visit The Winter Valley</a><details><summary>Sound and weather credits</summary><p style="max-width:90ch">African penguins recorded at Boulders Beach by Vortichez (CC BY 4.0, Freesound). Fur seal, <i>Arctocephalus forsteri</i>, by the New Zealand Department of Conservation (CC BY 4.0, Wikimedia Commons). Humpback song by Spyrogumas (public domain, Wikimedia Commons). Orca from Wikimedia Commons (public domain). Bottlenose dolphin by NOAA Fisheries (public domain). Waves by Luftrum (CC BY, Freesound) and wind by felix.blume (CC0), via Blanket. Fireplace by inchadney (CC0) and heavy rain by D W (CC BY, Freesound), via AmbientSounds. Surf, gulls, thunder, frogs, crickets and storm wind from the Moodist project (CC0 or Pixabay Content License). All were trimmed, cleaned and levelled. Whale blow, breach, splashes, oystercatcher, tern, goose, baboon and foghorn are recreated. Live weather by Open-Meteo.com (CC BY 4.0) where it can be reached.</p></details></div></footer>
+<section class="band" id="use"><div class="in"><h2>Learn, relax or leave it on screen</h2><h3 style="margin-top:30px">For learning</h3><p>Sizes and behaviour for 32 animals of the beach, the rocks and the sea, plants of the dunes, the Marine Big Five, and a calendar of the best months to see each of them for real. Children can tap animals in the scene and tick them off in a field journal.</p><h3 style="margin-top:30px">For relaxing</h3><p>Waves, wind and gulls follow the weather and the surf. Set the pace to calm, watch the city lights or the southern stars after dark, and use it for winding down, reading or falling asleep.</p><h3 style="margin-top:30px">As a screensaver</h3><p>Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.</p></div></section>
+<footer><div class="in"><span>The scene is drawn live in your browser. Unless live weather is on, its clock, weather and animals are simulated.</span><a href="#top">Back to the beach</a><a href="/bushveld/">Visit The Bushveld</a><a href="/winter/">Visit The Winter Valley</a><details><summary>Sound and weather credits</summary><p style="max-width:90ch">African penguins recorded at Boulders Beach by Vortichez (CC BY 4.0, Freesound). Fur seal, <i>Arctocephalus forsteri</i>, by the New Zealand Department of Conservation (CC BY 4.0, Wikimedia Commons). Humpback song by Spyrogumas (public domain, Wikimedia Commons). Orca from Wikimedia Commons (public domain). Bottlenose dolphin by NOAA Fisheries (public domain). Waves by Luftrum (CC BY, Freesound) and wind by felix.blume (CC0), via Blanket. Heavy rain by D W (CC BY, Freesound), via AmbientSounds. Surf, gulls, thunder, frogs, crickets and storm wind from the Moodist project (CC0 or Pixabay Content License). All were trimmed, cleaned and levelled. Whale blow, breach, splashes, oystercatcher, tern, goose, baboon and foghorn are recreated. Live weather by Open-Meteo.com (CC BY 4.0) where it can be reached.</p></details></div></footer>
 <script>
 (() => {
   'use strict';
@@ -887,12 +884,8 @@ footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer 
   }
   const soft = (c) => c.map((x) => (x < 0.72 ? x : 0.72 + 0.28 * (1 - Math.exp(-(x - 0.72) / 0.28))));
   // ---------- the shore, the ground and the waves, shared with the shader ----------
-  let G = REG[0],
-    hutX = -5,
-    hutZ = 13,
-    hutY = 0.8;
-  const YAW = 0.25,
-    BR = 2.7;
+  let G = REG[0];
+  const YAW = 0.25;
   const fr = (x) => x - Math.floor(x),
     h2 = (x, y) => {
       let a = fr(x * 0.1031),
@@ -935,7 +928,7 @@ footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer 
       b = ss(8, 20, d);
     return bg0(d) + b * (0.35 * n2(x * 0.16 + r.seed, z * 0.16 + r.seed) + 0.5 * ss(18, 45, d) * n2(x * 0.07, z * 0.07));
   };
-  const gnd = (x, z) => mix(hutY, raw(x, z), ss(2.9, 4.6, Math.hypot(x - hutX, z - hutZ)));
+  const gnd = (x, z) => raw(x, z);
   const top = (x, z) => {
     const b = bould(x, z);
     return Math.max(gnd(x, z), b > -5 ? b + Math.max(-0.25, Math.min(0.3, raw(x, z))) * 0.6 : -9);
@@ -965,17 +958,7 @@ footer a{min-height:44px;display:flex;align-items:center;font-weight:700}footer 
       pr2 = f < 0.5 ? ss(0.5 - wf, 0.5, f) : 1 - ss(0.5, 0.88, f);
     return am * (pr2 - 0.22);
   }
-  // the fire circle stands on dry sand, clear of the highest wave
-  const bomaAt = (r, HW) => {
-    for (let z = 15; z > 10.4; z -= 0.5)
-      for (const f of [0.5, 0.58, 0.42, 0.34]) {
-        const x = -r.side * f * HW * z;
-        if (dist(x, z, r) > BR + 4.4 && r.B.every((b) => Math.hypot(b[0] - x, b[1] - z) > b[2] + BR + 0.4))
-          return [x, z, raw(x, z, r)];
-      }
-    const x = -r.side * 0.42 * HW * 10.4;
-    return [x, 10.4, raw(x, 10.4, r)];
-  };
+
   // ---------- shaders ----------
   const NOISE = `
 float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -997,7 +980,7 @@ in vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
   // Pass 1, once per place: ray-march the land into normals, distance and sun horizons
   const GEO = `#version 300 es
 precision highp float;layout(location=0) out vec4 A;layout(location=1) out vec4 B;
-uniform vec2 R;uniform vec4 V;uniform vec3 BO;uniform vec4 TM,C[4],RA[2],RH[2];uniform vec2 TH;uniform vec4 CS;uniform vec2 CT;
+uniform vec2 R;uniform vec4 V;uniform vec4 TM,C[4],RA[2],RH[2];uniform vec2 TH;uniform vec4 CS;uniform vec2 CT;
 ${NOISE}${SHORE}
 float ero(vec2 p,int o){p=p*.022+SK.w;float a=0.,b=1.;vec2 d=vec2(0);for(int i=0;i<o;i++){vec3 n=nd(p);float r=mix(n.x,1.-abs(2.*n.x-1.),.45);d+=n.yz;a+=b*r/(1.+dot(d,d)*.7);b*=.5;p=M2*p*2.;}return a;}
 float hills(vec2 p,int o){float n=ero(p,o),m=-9.,gu=abs(2.*ns(vec2(p.x*.055+p.y*.02,SK.w))-1.);
@@ -1007,7 +990,6 @@ float hills(vec2 p,int o){float n=ero(p,o),m=-9.,gu=abs(2.*ns(vec2(p.x*.055+p.y*
   float h=mix(RH[i].x,RH[i].y,t)*(.90+.10*sqrt(1.-g)+.10*(id-.5));m=max(m,h*(.70*pow(clamp(1.-u,0.,1.),1.4)+.16*smoothstep(.24,.13,u)+.14*smoothstep(.12,-.05,u))+(n-.72)*8.*smoothstep(1.,.35,u));}
  return m-1.6;}
 float H(vec2 p,int o,out float f){float d=-SO(p),b=smoothstep(8.,20.,d);f=0.;float g=BG(d)+b*(.35*ns(p*.16+SK.w)+.5*smoothstep(18.,45.,d)*ns(p*.07));
- g=mix(BO.z,g,smoothstep(2.9,4.6,length(p-BO.xy)));
  if(p.y<62.){float bg=clamp(g,-.25,.3)*.6;for(int i=0;i<10;i++){vec4 k=BD[i];vec2 v=(p-k.xy)*vec2(1.,1.05);float l=length(v)/k.z;if(l>1.25)continue;float an=atan(v.y,v.x),q=l*(1.+.07*sin(an*2.+k.x*3.)+.05*sin(an*3.+k.y*5.));if(q<1.){float jn=abs(dot(v,vec2(cos(k.x*2.1),sin(k.x*2.1)))/k.z-.22+.10*(ns(p*1.1)-.5));float y=k.z*k.w*1.12*sqrt(1.-q*q)*(1.+.26*(ns(p*1.05/k.z+k.y)-.5)+.07*(ns(p*3.1/k.z+k.x)-.5))-.035*k.z*smoothstep(.030,.0,jn)*step(1.6,k.z)*smoothstep(.35,.6,ns(p*.8+k.y))+.02*(ns(p*4.)-.5)+bg;if(y>g){g=y;f=-1.;}}}
   if(o>5&&d>-1.&&f>-.5)g+=.012*sin(p.x*3.+p.y*7.+4.*ns(p*.8))*smoothstep(4.,9.,d)*smoothstep(40.,16.,p.y);}
  if(p.y>58.){float m=hills(p,o);if(m>g){g=m;f=CT.x>0.&&m<CT.y&&m>.35&&p.y>CT.x-40.?(hs(floor(p/1.15))<.30+.30*ns(p*.05)?1.:0.):0.;}}
@@ -3420,345 +3402,6 @@ void main(){vec2 f=gl_FragCoord.xy,q=Q(f);vec4 A,B;at(f,A,B);vec3 c;float tw=-1.
     }
     return o;
   }
-  // ---------- the fire circle: stones, driftwood seats and lanterns on the sand ----------
-  function ringMesh() {
-    let prev = null;
-    const o = { v: [], i: [] },
-      r = rng(77),
-      wood = (k = 1) => {
-        const v = (0.8 + r() * 0.4) * k;
-        return [0.62 * v, 0.55 * v, 0.47 * v];
-      };
-    // fire ring, burning logs, seats
-    for (let i = 0; i < 17; i++) {
-      const a = (i / 17) * TAU,
-        q = 0.5;
-      ball(o, [Math.cos(a) * q, 0.045, Math.sin(a) * q], 0.075 + r() * 0.03, '#7a6d62', 0, 6);
-    }
-    const cc = vert(o, [0, 0.03, 0], [0, 1, 0], [0.12, 0.09, 0.08], 1, 10);
-    prev = null;
-    for (let i = 0; i <= 18; i++) {
-      const a = (i / 18) * TAU,
-        v = vert(o, [Math.cos(a) * 0.44, 0.03, Math.sin(a) * 0.44], [0, 1, 0], [0.16, 0.13, 0.11], 1, 10);
-      if (prev != null) o.i.push(cc, prev, v);
-      prev = v;
-    }
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * TAU + 0.3,
-        b = 0.36 + r() * 0.06;
-      tube(
-        o,
-        [
-          [Math.cos(a) * b, 0.05, Math.sin(a) * b],
-          [Math.cos(a) * b * 0.5, 0.13 + r() * 0.03, Math.sin(a) * b * 0.5],
-          [Math.cos(a + 0.3) * 0.05, 0.24 + r() * 0.05, Math.sin(a + 0.3) * 0.05],
-        ],
-        0.042,
-        0.03,
-        [0.13, 0.1, 0.085],
-        0,
-        10,
-        1,
-        7,
-      );
-    }
-    for (let i = 0; i < 6; i++) {
-      const a = 0.15 + (i / 5) * (Math.PI - 0.3),
-        q = 1.45 + 0.1 * Math.sin(i * 4),
-        x = Math.cos(a) * q,
-        z = Math.sin(a) * q,
-        dx = -Math.sin(a) * 0.32,
-        dz = Math.cos(a) * 0.32;
-      tube(
-        o,
-        [
-          [x - dx, 0.2, z - dz],
-          [x, 0.205, z],
-          [x + dx, 0.2, z + dz],
-        ],
-        0.1,
-        0.1,
-        wood(1.05),
-        0,
-        5,
-        0.8,
-        9,
-      );
-      for (const s of [-0.7, 0.7])
-        tube(
-          o,
-          [
-            [x + dx * s, 0, z + dz * s],
-            [x + dx * s, 0.14, z + dz * s],
-          ],
-          0.06,
-          0.055,
-          wood(0.7),
-          0,
-          5,
-          1,
-          6,
-        );
-    }
-
-    for (const [a, h] of [
-      [-0.35, 1.25],
-      [Math.PI + 0.3, 1.32],
-      [1.0, 1.2],
-      [2.2, 1.28],
-    ]) {
-      const x = Math.cos(a) * 2.3,
-        z = Math.sin(a) * 2.3;
-      tube(
-        o,
-        [
-          [x, -0.05, z],
-          [x + 0.03, h * 0.5, z],
-          [x - 0.02, h, z],
-        ],
-        0.05,
-        0.035,
-        wood(0.9),
-        0,
-        5,
-        1,
-        6,
-      );
-      tube(
-        o,
-        [
-          [x, h - 0.03, z],
-          [x + 0.12, h, z - 0.12],
-        ],
-        0.014,
-        0.012,
-        wood(0.6),
-        0,
-        5,
-        1,
-        5,
-      );
-      tube(
-        o,
-        [
-          [x + 0.12, h - 0.24, z - 0.12],
-          [x + 0.12, h - 0.08, z - 0.12],
-        ],
-        0.05,
-        0.05,
-        [0.95, 0.72, 0.4],
-        0,
-        3,
-        1,
-        8,
-      );
-      tube(
-        o,
-        [
-          [x + 0.12, h - 0.08, z - 0.12],
-          [x + 0.12, h - 0.02, z - 0.12],
-        ],
-        0.06,
-        0.02,
-        [0.12, 0.1, 0.09],
-        0,
-        5,
-        1,
-        8,
-      );
-    }
-    return o;
-  }
-  // ---------- the luxury deck: timber, linen, day beds and a stone fire bowl ----------
-  function deckMesh() {
-    const o = { v: [], i: [] },
-      r = rng(31),
-      wood = (k = 1) => {
-        const v = (0.85 + r() * 0.3) * k;
-        return [0.36 * v, 0.24 * v, 0.15 * v];
-      },
-      stone = [0.62, 0.54, 0.45],
-      at = (a, q, y = 0) => [Math.cos(a) * q, y, Math.sin(a) * q],
-      glowC = [0.95, 0.72, 0.4];
-    const quad = (a, b, c, d, n, col, m) => {
-      const v = [a, b, c, d].map((p) => vert(o, p, n, col, 1, m));
-      o.i.push(v[0], v[1], v[2], v[0], v[2], v[3]);
-    };
-    // a box, turned by angle t about its centre
-    const box = (x, y, z, w, h, d, t, col, m) => {
-      const c = Math.cos(t),
-        s = Math.sin(t),
-        p = (i, j, k) => [x + (i * w * c - k * d * s) / 2, y + j * h, z + (i * w * s + k * d * c) / 2],
-        nn = (i, k) => [i * c - k * s, 0, i * s + k * c];
-      quad(p(-1, 0, -1), p(1, 0, -1), p(1, 1, -1), p(-1, 1, -1), nn(0, -1), col, m);
-      quad(p(1, 0, 1), p(-1, 0, 1), p(-1, 1, 1), p(1, 1, 1), nn(0, 1), col, m);
-      quad(p(1, 0, -1), p(1, 0, 1), p(1, 1, 1), p(1, 1, -1), nn(1, 0), col, m);
-      quad(p(-1, 0, 1), p(-1, 0, -1), p(-1, 1, -1), p(-1, 1, 1), nn(-1, 0), col, m);
-      quad(p(-1, 1, -1), p(1, 1, -1), p(1, 1, 1), p(-1, 1, 1), [0, 1, 0], col, m);
-    };
-    // a curved band between two angles: wall, bench or step
-    const band = (a0, a1, q0, q1, y0, y1, col, m, seg = 40) => {
-      for (let i = 0; i < seg; i++) {
-        const a = mix(a0, a1, i / seg),
-          b = mix(a0, a1, (i + 1) / seg),
-          n = (t, s) => [Math.cos(t) * s, 0, Math.sin(t) * s];
-        const f = (p, na, nb) => {
-          const v = p.map((e, j) => vert(o, e, j === 1 || j === 2 ? nb : na, col, 1, m));
-          o.i.push(v[0], v[1], v[2], v[0], v[2], v[3]);
-        };
-        f([at(a, q0, y0), at(b, q0, y0), at(b, q0, y1), at(a, q0, y1)], n(a, -1), n(b, -1));
-        f([at(b, q1, y0), at(a, q1, y0), at(a, q1, y1), at(b, q1, y1)], n(b, 1), n(a, 1));
-        f([at(a, q0, y1), at(b, q0, y1), at(b, q1, y1), at(a, q1, y1)], [0, 1, 0], [0, 1, 0]);
-      }
-      for (const t of [a0, a1]) {
-        const s = t === a0 ? 1 : -1,
-          nn = [Math.sin(t) * s, 0, -Math.cos(t) * s];
-        quad(at(t, q0, y0), at(t, q1, y0), at(t, q1, y1), at(t, q0, y1), nn, col, m);
-      }
-    };
-    const lantern = (p, s = 1) => {
-      box(p[0], p[1], p[2], 0.11 * s, 0.17 * s, 0.11 * s, 0.4, glowC, 3);
-      box(p[0], p[1] - 0.012 * s, p[2], 0.14 * s, 0.02 * s, 0.14 * s, 0.4, [0.1, 0.085, 0.07], 5);
-      tube(
-        o,
-        [
-          [p[0], p[1] + 0.17 * s, p[2]],
-          [p[0], p[1] + 0.23 * s, p[2]],
-        ],
-        0.085 * s,
-        0.015 * s,
-        [0.12, 0.1, 0.08],
-        0,
-        5,
-        1,
-        6,
-      );
-    };
-    // boards
-    for (let i = 0; i < 19; i++)
-      box(-2.52 + i * 0.28, 0.0, 0.25, 0.265, 0.13, 4.5, 0, ((q) => [0.56, 0.43, 0.31].map((c) => c * q))(0.85 + 0.25 * r()), 5);
-    box(0, -0.12, -2.06, 5.35, 0.13, 0.12, 0, wood(1), 5);
-    box(0, 0, -2.42, 1.5, 0.065, 0.5, 0, [0.5, 0.38, 0.26], 5);
-    // linen canopy on slim posts, open to the sea
-    for (const [x, z] of [
-      [-2.3, 0.7],
-      [2.3, 0.7],
-      [-2.3, 2.3],
-      [2.3, 2.3],
-    ])
-      tube(
-        o,
-        [
-          [x, 0.1, z],
-          [x, 1.72, z],
-        ],
-        0.05,
-        0.045,
-        wood(1.5),
-        0,
-        5,
-        1,
-        7,
-      );
-    for (const z of [0.7, 2.3])
-      tube(
-        o,
-        [
-          [-2.4, 1.72, z],
-          [2.4, 1.72, z],
-        ],
-        0.045,
-        0.045,
-        wood(1.4),
-        0,
-        5,
-        1,
-        7,
-      );
-    {
-      const N = 14,
-        M = 6,
-        g = [];
-      for (let j = 0; j <= M; j++)
-        for (let i = 0; i <= N; i++) {
-          const x = mix(-2.35, 2.35, i / N),
-            z = mix(0.7, 2.3, j / M);
-          g.push(
-            vert(
-              o,
-              [x, 1.76 - 0.13 * Math.sin((Math.PI * ((i * 3) % N)) / N) * 0.6 - 0.07 * Math.sin((Math.PI * j) / M), z],
-              [0, 1, 0],
-              [0.95, 0.93, 0.88],
-              1,
-              14,
-            ),
-          );
-        }
-      for (let j = 0; j < M; j++)
-        for (let i = 0; i < N; i++) {
-          const k = j * (N + 1) + i;
-          o.i.push(g[k], g[k + 1], g[k + N + 2], g[k], g[k + N + 2], g[k + N + 1]);
-        }
-    }
-    for (const x of [-2.32, 2.32])
-      for (let i = 0; i < 4; i++) box(x, 0.16, 2.12 + i * 0.05, 0.05, 1.56, 0.035, 0.2 * i, [0.94, 0.92, 0.87], 14);
-    // day beds and cushions
-    for (const s of [-1, 1]) {
-      box(s * 1.45, 0.13, 1.5, 1.25, 0.15, 0.8, 0, wood(1.2), 5);
-      box(s * 1.45, 0.28, 1.5, 1.2, 0.13, 0.76, 0, [0.93, 0.9, 0.84], 14);
-      box(s * 1.45, 0.38, 1.86, 1.2, 0.26, 0.12, 0, [0.9, 0.87, 0.8], 14);
-      for (const [e, c] of [
-        [-0.38, [0.16, 0.42, 0.5]],
-        [0.0, [0.92, 0.7, 0.42]],
-        [0.36, [0.85, 0.86, 0.84]],
-      ])
-        box(s * 1.45 + e, 0.41, 1.72, 0.27, 0.22, 0.1, 0.1, c, 14);
-      box(s * 1.95, 0.13, 0.02, 0.62, 0.17, 0.62, s * 0.5, wood(1.1), 5);
-      box(s * 1.95, 0.3, 0.02, 0.6, 0.1, 0.6, s * 0.5, [0.93, 0.9, 0.84], 14);
-      box(s * 2.18, 0.38, 0.05, 0.12, 0.28, 0.56, s * 0.5, [0.88, 0.85, 0.78], 14);
-      lantern([s * 0.62, 0.13, 1.75], 1.2);
-      lantern([s * 2.42, 0.13, -1.8], 1.3);
-    }
-    // stone fire bowl
-    band(0, TAU, 0.42, 0.6, 0.12, 0.24, [0.6, 0.57, 0.52], 15, 30);
-    band(0, TAU, 0.4, 0.64, 0.24, 0.285, [0.55, 0.51, 0.46], 6, 30);
-    const cc = vert(o, [0, 0.17, 0], [0, 1, 0], [0.12, 0.09, 0.08], 1, 10);
-    let pv = null;
-    for (let i = 0; i <= 18; i++) {
-      const v = vert(o, at((i / 18) * TAU, 0.43, 0.17), [0, 1, 0], [0.16, 0.13, 0.11], 1, 10);
-      if (pv != null) o.i.push(cc, pv, v);
-      pv = v;
-    }
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * TAU + 0.3;
-      tube(o, [at(a, 0.34, 0.19), at(a, 0.17, 0.27), at(a + 0.3, 0.05, 0.38)], 0.042, 0.03, [0.13, 0.1, 0.085], 0, 10, 1, 7);
-    }
-    // strings of bulbs from the canopy to two tall poles
-    for (const s of [-1, 1]) {
-      tube(
-        o,
-        [
-          [s * 2.45, 0, -1.9],
-          [s * 2.45, 1.7, -1.9],
-        ],
-        0.035,
-        0.028,
-        wood(1.3),
-        0,
-        5,
-        1,
-        6,
-      );
-      const q = [];
-      for (let i = 0; i <= 14; i++) {
-        const t = i / 14;
-        q.push([mix(s * 2.45, s * 0.5, t), mix(1.68, 1.76, t) - 0.3 * Math.sin(Math.PI * t), mix(-1.9, 0.75, t)]);
-      }
-      tube(o, q, 0.006, 0.006, [0.1, 0.09, 0.08], 0, 5, 1, 4);
-      for (let i = 1; i < 14; i += 2) box(q[i][0], q[i][1] - 0.05, q[i][2], 0.036, 0.045, 0.036, 0.6, glowC, 3);
-    }
-    return o;
-  }
   // ---------- Muizenberg’s painted bathing huts, on stilts ----------
   const HUTC = [
     ['#c8322b', '#f0c430', '#1f7a45'],
@@ -5272,27 +4915,23 @@ void main(){vec2 f=gl_FragCoord.xy,q=Q(f);vec4 A,B;at(f,A,B);vec3 c;float tw=-1.
     const [k, x] = key.split('+'),
       t = kind(key),
       o =
-        k === 'ring'
-          ? ringMesh()
-          : k === 'deck'
-            ? deckMesh()
-            : k === 'hut'
-              ? hutMesh(+x)
-              : t === 'fly'
-                ? flyMesh(k)
-                : t === 'cet'
-                  ? cetMesh(k)
-                  : t === 'wade'
-                    ? wadeMesh(k, x)
-                    : t === 'pen'
-                      ? penguinMesh(k === 'chick')
-                      : t === 'seal'
-                        ? sealMesh(x)
-                        : t === 'crit'
-                          ? critter(k)
-                          : SX[k]
-                            ? quadMesh(k, x === 'cow')
-                            : birdBody(k);
+        k === 'hut'
+          ? hutMesh(+x)
+          : t === 'fly'
+            ? flyMesh(k)
+            : t === 'cet'
+              ? cetMesh(k)
+              : t === 'wade'
+                ? wadeMesh(k, x)
+                : t === 'pen'
+                  ? penguinMesh(k === 'chick')
+                  : t === 'seal'
+                    ? sealMesh(x)
+                    : t === 'crit'
+                      ? critter(k)
+                      : SX[k]
+                        ? quadMesh(k, x === 'cow')
+                        : birdBody(k);
     return { v: new Float32Array(o.v), i: new Uint32Array(o.i), J: o.J || {}, lamps: o.lamps };
   }
   const PATN = (k) => (kind(k) === 'cet' ? 11 : SX[k.split('+')[0]]?.pat || 0);
@@ -6888,7 +6527,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
         'wind',
         'blizzard',
         'rain',
-        'fire',
         'crickets',
         'penguin',
         'seal',
@@ -6903,8 +6541,8 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
         'orca',
         'dolphin',
       ],
-      LOOPS = 7,
-      PAN = { waves: 0.2, surf: -0.1, wind: -0.3, blizzard: 0.25, fire: 0.3 };
+      LOOPS = 6,
+      PAN = { waves: 0.2, surf: -0.1, wind: -0.3, blizzard: 0.25 };
     const get = async (n, i) => {
       try {
         const r = await fetch('snd/' + n + '.mp3');
@@ -7001,7 +6639,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
         V('wind', 0.05 + gu * 0.75);
         V('blizzard', Math.max(0, gu - 0.55) * 0.8);
         V('rain', s.rain * 1.2);
-        V('fire', fireOnQ() * (near ? 0.8 : 0.4));
         V(
           'crickets',
           s.rain < 0.1 ? (1 - ss(0.05, 0.4, day)) * { winter: 0.03, spring: 0.12, summer: 0.26, autumn: 0.18 }[z] * (1 - gu) : 0,
@@ -7288,13 +6925,11 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     drop = [],
     puffs = [];
   const hourOf = () => (u % 1) * 24,
-    dark = () => li.day < 0.13,
-    fireR = () => (fireOnQ() > 0.12 ? (HW < 0.6 ? 4.6 : 5.4) : 0);
+    dark = () => li.day < 0.13;
   const warmList = (i) => {
     const id = REG[i].id;
     return [
       ...new Set([
-        'deck',
         ...(REG[i].huts ? [0, 1, 2, 3, 4, 5].map((n) => 'hut+' + n) : []),
         'capecorm',
         'capecorm+dry',
@@ -7321,9 +6956,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     z > ZN(k) - 0.4 &&
     z < ZF + 4 &&
     !blocked(x, z, 0.25 + HT(k) * 0.4) &&
-    Math.hypot(x - hutX, z - hutZ) > Math.max(BR + 0.6 + HT(k) * 0.4, fireR()) &&
-    !huts.some((h) => Math.hypot(h.x - x, h.z - z) < 1.1 + HT(k) * 0.5) &&
-    !(z < hutZ && Math.abs(x / z - hutX / hutZ) < 1.6 / hutZ);
+    !huts.some((h) => Math.hypot(h.x - x, h.z - z) < 1.1 + HT(k) * 0.5);
   // a point on the sand at a chosen distance from the water
   function onLane(k, d) {
     for (let i = 0; i < 60; i++) {
@@ -8585,20 +8218,8 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       HW = (as * 0.5) / F0,
       cap = (window.PX || (W < 700 ? 6.2e5 : 1.1e6)) * ql,
       k = Math.min(devicePixelRatio || 1, Math.sqrt(cap / (W * Hh))),
-      bo = bomaAt(REG[i], HW),
-      F = close ? Math.min(2.5, as * 2.05) : F0;
-    return {
-      W,
-      Hh,
-      D,
-      F,
-      HW,
-      HOR: close ? (as < 0.8 ? 0.36 : 0.27) + ((CAM - bo[2]) / bo[1]) * F : as < 0.8 ? 0.45 : 0.42,
-      OX: close ? bo[0] / bo[1] : 0,
-      bo,
-      gw: Math.round(W * k),
-      gh: Math.round(Hh * k),
-    };
+      F = F0;
+    return { W, Hh, D, F, HW, HOR: as < 0.8 ? 0.45 : 0.42, OX: 0, gw: Math.round(W * k), gh: Math.round(Hh * k) };
   }
   const shoreU = (g, U, r) => {
     g.uniform4fv(U.SH, r.S);
@@ -8623,7 +8244,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       N: Math.ceil(v.gw / s) * Math.ceil(v.gh / s),
       t: okGL ? target(v.gw, v.gh) : null,
       art: i === gi && art.length ? art : [],
-      warm: cur ? [] : ['ring'],
+      warm: cur ? [] : [],
       next: warmList(i),
     };
   }
@@ -8659,7 +8280,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
         r.R.flatMap((c) => c.slice(4)),
       );
       gl.uniform2fv(U.CT, r.city);
-      gl.uniform3fv(U.BO, v.bo);
       gl.enable(gl.SCISSOR_TEST);
       for (let k = j.pace; k-- > 0 && j.n < j.N; j.n++) {
         gl.scissor((j.n % j.nx) * j.s, ((j.n / j.nx) | 0) * j.s, j.s, j.s);
@@ -8692,9 +8312,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     cur = j.t || { tx: [], f: null };
     if (moved) for (const a of art) R3.drop(a);
     ({ W, Hh, D, F, HOR, HW, OX, gw, gh } = v);
-    [hutX, hutZ, hutY] = v.bo;
     near = j.close;
-    $('fireside').setAttribute('aria-pressed', near);
     gc.width = gw;
     gc.height = gh;
     oc.width = Math.round(W * D);
@@ -8753,11 +8371,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     xf.style.opacity = 0;
   }
   const phase = () => moonSet ?? ((night + (u > 0.5 ? (u > 1.5 ? 2 : 1) : 0)) % 8) / 8;
-  // the boma fire is lit at dusk, dies down in rain, and can be lit or put out with a tap
-  let fireSet = null,
-    lux = false;
-  const fireOnQ = () => (fireSet ?? ss(0.42, 0.12, li.day)) * (1 - 0.8 * cl(st.rain * 1.3)),
-    flick = () => 0.8 + 0.16 * wave(T * 7.3) + 0.12 * wave(T * 17.1 + 40) - 0.06;
+
   function draw3D() {
     const U = pl.U,
       L = li,
@@ -8772,7 +8386,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     gl.uniform1i(U.a, 0);
     gl.uniform1i(U.b, 1);
     shoreU(gl, U, G);
-    const f = fireOnQ() * flick();
     for (const [k, a] of Object.entries({
       R: [gw, gh],
       V: [F, HOR, CAM, OX],
@@ -8782,7 +8395,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       Y: [SE.gd, st.wind, swellA(), G.strata],
       N: [st.rain, flash, st.bow, -YAW],
       S: star2,
-      FI: [hutX, hutY + 0.5, hutZ, f * 0.9],
+      FI: [0, 0, 0, 0],
       zen: L.zen,
       hor: L.hor,
       sunC: L.sun,
@@ -8825,14 +8438,12 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
   const fogA = (z) =>
       1 - Math.exp(-z * (0.00078 + 0.0005 * st.cloud + st.rain * 0.0045 + st.mist ** 3 * 0.024) - st.mist * ss(10, 110, z) * 1.3),
     hazeC = (L) => m3(L.hor, L.cL, 0.22).map((x, i) => x + L.glow[i] * 0.1);
-  // ---------- trees, grass, boma: where everything stands ----------
+  // ---------- trees, grass, huts: where everything stands ----------
   let trees = [],
     tufts = [],
     comp = [],
     ci = 0,
     huts = [],
-    smoke = [],
-    embers = [],
     dirty = true,
     sil = [],
     silK = '',
@@ -8850,7 +8461,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     silK = '';
     const add = (k, x, z, s, f = r() > 0.5 ? 1 : -1) =>
         trees.push({ k, bend: 0, bv: 0, push: 0, x, z, h: G.tr[k][1] * s, v: kinds.indexOf(k), f, p: r() * 9 }),
-      hut = (x, z) => Math.hypot(x - hutX, z - hutZ),
       rock = (x, z, m) => G.B.some((b) => Math.hypot(b[0] - x, b[1] - z) < b[2] + m),
       need = { palm: 11, milkwood: 13, protea: 11.5, dune: 9.5 };
     // bathing huts stand in a row along the back of the beach
@@ -8876,7 +8486,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
             break;
           }
         }
-        if (x != null && hut(x, z) > BR + 1.4 && !rock(x, z, 0.4)) add('palm', x, z, 0.86 + r() * 0.3);
+        if (x != null && !rock(x, z, 0.4)) add('palm', x, z, 0.86 + r() * 0.3);
         i++;
       }
     const n = (G.open ? 34 : 60) * Math.min(1, 0.5 + HW * 0.6);
@@ -8884,13 +8494,10 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       const z = 13 + Math.pow(r(), 0.8) * 62,
         x = (r() * 2 - 1) * hw(z) * 1.15,
         k = kinds[pick(wts, r())],
-        d = dist(x, z),
-        tall = G.tr[k][1] > 2;
+        d = dist(x, z);
       if (
         d < need[k] + r() * 5 ||
         rock(x, z, 0.3) ||
-        hut(x, z) < BR + (tall ? 2.6 : 1.3) ||
-        (z < hutZ + 1 && Math.abs(x / z - hutX / hutZ) < 3.6 / hutZ) ||
         n2(x * 0.2 + G.seed, z * 0.2) < 0.36 ||
         huts.some((h) => Math.hypot(h.x - x, h.z - z) < 2)
       )
@@ -8901,7 +8508,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     for (const t of trees) {
       t.y = gnd(t.x, t.z) - 0.05;
       t.c = t.z < 15 ? 0 : t.z < 31 ? 1 : 2;
-      t.w = hut(t.x, t.z) < 9 ? 1 : 0;
+      t.w = 0;
     }
     trees.sort((a, b) => b.z - a.z);
     const N = HW < 0.6 ? 260 : 520;
@@ -8910,14 +8517,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
         x = (r() * 2 - 1) * hw(z) * 1.08,
         d = dist(x, z),
         dn = n2(x * 0.5 + 40, z * 0.5 + 90);
-      if (
-        d < 8.2 + r() * 3 ||
-        hut(x, z) < BR + 0.25 ||
-        rock(x, z, 0.1) ||
-        (z < hutZ && z > hutZ - 6 && Math.abs(x - (hutX - (hutZ - z) * Math.tan(YAW))) < 0.9) ||
-        dn < 0.42 + 0.3 * r() ||
-        huts.some((h) => Math.hypot(h.x - x, h.z - z) < 1.3)
-      )
+      if (d < 8.2 + r() * 3 || rock(x, z, 0.1) || dn < 0.42 + 0.3 * r() || huts.some((h) => Math.hypot(h.x - x, h.z - z) < 1.3))
         continue;
       tufts.push({
         x,
@@ -8928,11 +8528,11 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
         f: r() < 0.5 ? 1 : -1,
         p: r() * 9,
         c: z < 11 ? 0 : 1,
-        w: hut(x, z) < 6 ? 1 : 0,
+        w: 0,
         r: r(),
       });
     }
-    // one relit picture for each plant kind, depth and nearness to the fire
+    // one relit picture for each plant kind and depth
     const map = new Map();
     comp = [];
     const need2 = (t, gr) => {
@@ -8946,8 +8546,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     };
     trees.forEach((t) => need2(t));
     tufts.forEach((t) => need2(t, 1));
-    smoke = [];
-    embers = [];
     crowd();
     dirty = true;
   }
@@ -9014,16 +8612,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
   function tint(q) {
     const l = leafOf(q.a.kind),
       g = 0;
-    R3.tree(
-      q.a,
-      q.z,
-      q.c,
-      li,
-      Math.min(1, l[0]),
-      m3(l[1], [0.42, 0.55, 0.18], g),
-      m3(l[2], [0.32, 0.46, 0.14], g),
-      q.w ? fireOnQ() * (q.gr ? 0.5 : 0.32) : 0,
-    );
+    R3.tree(q.a, q.z, q.c, li, Math.min(1, l[0]), m3(l[1], [0.42, 0.55, 0.18], g), m3(l[2], [0.32, 0.46, 0.14], g), 0);
     if (q.gr) {
       // round off the foot of the tussock so that it sits in the sand
       const g2 = q.c.getContext('2d'),
@@ -9196,12 +8785,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       bx = BOX(k);
     if (px < -s * (bx[1] + 0.6) || px > W + s * (bx[1] + 0.6)) return () => {};
     hits.push({ k: a.id || k, x: px, y: py - s * (a.cy ?? 0.5), r: Math.max(22, s * (a.hr ?? 0.6)), v: a.v });
-    const fl = fireOnQ() * flick(),
-      fd = Math.hypot(hutX - x, hutZ - z),
-      fire =
-        fl > 0.02 && fd < 12
-          ? [(hutX - x) / h, (hutY + 0.5 - y) / h, (hutZ - z) / h, Math.min(fl * 1.6, fl / (h * h)) * 0.8]
-          : [0, 0, 0, 0];
     const paint = R3.req(k, {
       ...a,
       x: px,
@@ -9214,7 +8797,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       max: near ? 300 : 260,
       fur: s * D < 34 ? 0.45 : 0.85,
       wetc: a.wetc ?? (sea ? 1 : st.rain * 0.8),
-      fire,
+      fire: [0, 0, 0, 0],
     });
     const wetSand = !sea && s0 > -(ru + 2.4) && !a.rock;
     if (wetSand)
@@ -9397,117 +8980,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       });
       items.push([m.z, f]);
     }
-    // ---------- the fire circle ----------
-    const ks = K(hutZ),
-      bx = X(hutX, hutZ),
-      by = Yy(hutY, hutZ),
-      fl = fireOnQ(),
-      fk = fl * flick(),
-      push = gustAt(hutX, hutZ),
-      lean = cl(push * 0.9, 0, 0.8),
-      boma = R3.req(lux ? 'deck' : 'ring', {
-        x: bx,
-        y: by,
-        s: ks,
-        z: hutZ,
-        yaw: YAW,
-        pitch: cl((CAM - hutY) / hutZ, 0.05, 0.3),
-        sh: 1,
-        max: near ? 200 : 130,
-        fire: [0, 0.5, 0, fk * 1.15],
-        ember: fl > 0.02 ? 0.5 + 0.5 * fl : st.rain > 0.1 ? 0 : 0.12,
-      }),
-      fire =
-        fl > 0.03
-          ? (R3.burn(dt, cl(0.5 + 0.5 * fl) * fl ** 0.3, lean), R3.flame(bx, by - (lux ? 0.13 : 0.0) * ks, 1.9 * ks, fl, lean))
-          : null;
-    if (dt) {
-      if (fl > 0.15) {
-        if (Math.random() < dt * 7 * fl)
-          embers.push({ x: rnd(-0.16, 0.16), y: 0.4, a: 0, l: rnd(1, 2.8), v: rnd(0.7, 1.7), p: rnd(0, 9) });
-        p0 += dt;
-        while (p0 > 0.13) {
-          p0 -= 0.13;
-          smoke.push({ x: rnd(-0.08, 0.08), y: 0.75, a: 0, vx: rnd(-0.05, 0.08), r: rnd(0, 6) });
-        }
-      }
-      for (const p of smoke) {
-        p.a += dt;
-        p.x += dt * (p.vx + push * 2.4 * Math.min(1, p.a * 0.6) + Math.sin(T * 0.6 + p.r) * 0.1);
-        p.y += dt * (0.85 - 0.4 * cl(push)) * (1 - p.a * 0.06);
-      }
-      smoke = smoke.filter((p) => p.a < 7.5);
-      for (const p of embers) {
-        p.a += dt;
-        p.x += dt * (push * 1.3 + Math.sin(T * 3 + p.p) * 0.25);
-        p.y += dt * p.v;
-      }
-      embers = embers.filter((p) => p.a < p.l);
-    }
-    items.push([
-      hutZ,
-      () => {
-        if (fl > 0.03) {
-          o.globalCompositeOperation = 'screen';
-          o.save();
-          o.translate(bx, by - 0.6 * ks);
-          o.scale(1, 0.85);
-          const r = 5.2 * ks,
-            g = o.createRadialGradient(0, 0, 0, 0, 0, r);
-          g.addColorStop(0, `rgba(255,150,62,${0.2 * fk})`);
-          g.addColorStop(0.4, `rgba(255,120,44,${0.064 * fk})`);
-          g.addColorStop(1, 'rgba(255,110,40,0)');
-          o.fillStyle = g;
-          o.fillRect(-r, -r, 2 * r, 2 * r);
-          o.restore();
-          o.globalCompositeOperation = 'source-over';
-        }
-        boma();
-        if (!fire) return;
-        o.globalCompositeOperation = 'lighter';
-        const r = 2.3 * ks,
-          g = o.createRadialGradient(bx, by - 0.5 * ks, 0, bx, by - 0.5 * ks, r);
-        g.addColorStop(0, `rgba(255,140,50,${0.34 * fk})`);
-        g.addColorStop(0.35, `rgba(255,110,36,${0.12 * fk})`);
-        g.addColorStop(1, 'rgba(255,100,30,0)');
-        o.fillStyle = g;
-        o.fillRect(bx - r, by - 0.5 * ks - r, 2 * r, 2 * r);
-        o.globalCompositeOperation = 'source-over';
-        fire();
-        o.globalCompositeOperation = 'lighter';
-        for (const p of embers) {
-          const q = p.a / p.l;
-          o.globalAlpha = (1 - q) * (0.6 + 0.4 * Math.sin(T * 14 + p.p));
-          o.strokeStyle = q < 0.4 ? '#ffcf80' : '#ff7a2a';
-          o.lineWidth = Math.max(0.7, ks * 0.012) * (1 - q * 0.5);
-          const ex = bx + p.x * ks,
-            ey = by - p.y * ks,
-            sx = (push * 1.3 + Math.sin(T * 3 + p.p) * 0.25) * ks * 0.035;
-          o.beginPath();
-          o.moveTo(ex, ey);
-          o.lineTo(ex - sx, ey + p.v * ks * 0.035 + 0.8);
-          o.stroke();
-        }
-        o.globalAlpha = 1;
-        o.globalCompositeOperation = 'source-over';
-      },
-    ]);
-    if (smoke.length) {
-      const base = soft([0.74, 0.74, 0.76].map((x, i) => x * (li.amb[i] * 1.05 + li.sun[i] * 0.5 + li.moon[i] * 0.7) + 0.02)),
-        sc = puffOf('smoke', base),
-        sl = puffOf('smokelit', m3(base, [0.72, 0.42, 0.24], 0.7 * fl));
-      items.push([
-        hutZ - 0.05,
-        () => {
-          for (const p of smoke) {
-            const r = (0.16 + p.a * 0.17) * ks;
-            o.globalAlpha = 0.22 * cl(p.a * 1.6) * Math.pow(1 - p.a / 7.5, 1.3);
-            o.drawImage(p.y < 1.9 ? sl : sc, bx + p.x * ks - r, by - p.y * ks - r, 2 * r, 2 * r);
-          }
-          o.globalAlpha = 1;
-        },
-      ]);
-    }
     const bad = (q) => {
       const w = wx(cl(q, 0, 1.999));
       return Math.max(w.rain * 0.7, w.thun * 2);
@@ -9607,8 +9079,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       o.stroke();
     }
   }
-  let p0 = 0,
-    ship = [];
+  let ship = [];
   // far lights and ships: a tanker in the roads, a yacht on a fair afternoon, and the lighthouse
   function ships(dt) {
     const H = Hh * (1 - HOR),
@@ -9854,8 +9325,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       apply() {
         u = Math.max(0, u - 2);
         night = (night + 2) % 8;
-        fireSet = null;
-        setBoma(!lux);
         if (turning) setSeason(YR[(YR.indexOf(season) + 1) % 4]);
         KEY = forecast(st, LK.w);
         chart();
@@ -10155,40 +9624,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     $('pace').setAttribute('aria-label', 'Pace: ' + n);
   };
   $('next').onclick = () => surprise();
-  const setBoma = (v) => {
-    lux = v;
-    document.querySelectorAll('#bomas button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.b === 'deck') === v));
-  };
-  $('bomas').onclick = (e) => {
-    const b = e.target.closest('button');
-    if (b) {
-      const v = b.dataset.b === 'deck';
-      if (near) {
-        jump(() => setBoma(v));
-      } else {
-        setBoma(v);
-        $('fireside').click();
-      }
-      up();
-    }
-  };
-  // walk up to the fire, or step back to the whole bay
-  $('fireside').onclick = () => {
-    const c = !(job ? job.close : near);
-    prepare(job?.i ?? gi, {
-      close: c,
-      apply() {
-        if (c && li.day > 0.25 && !LV) {
-          {
-            const d = SE.e > 0.1 ? 0.86 : 0.81;
-            u = u < d ? d : 1 + d;
-          }
-          fireSet = null;
-        }
-      },
-    });
-    if (c) note('Walking down to the fire');
-  };
   const ears = () => {
     if (!au) au = makeSound(new (window.AudioContext || window.webkitAudioContext)());
     au.c.resume();
@@ -10357,18 +9792,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       { place: 'campsbay', season: 'summer', weather: 'clear', hour: 19.45, cloud: 0.34 },
     ],
     [
-      'fire',
-      'Fire on the sand',
-      'Driftwood seats, lanterns and the sound of the waves in the dark.',
-      { place: 'clifton', season: 'autumn', weather: 'clear', hour: 19.6, cloud: 0.08, moon: 2, close: true, boma: 'ring' },
-    ],
-    [
-      'deck',
-      'Sundowners on the deck',
-      'Timber, linen and soft lights beside a stone fire bowl.',
-      { place: 'campsbay', season: 'summer', weather: 'clear', hour: 20.35, cloud: 0.2, moon: 1, close: true, boma: 'deck' },
-    ],
-    [
       'city',
       'City lights',
       'Moonlight on Table Bay and the city shining at the foot of the mountain.',
@@ -10440,7 +9863,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
   $('moons').onclick = (e) => {
     const b = e.target.closest('button');
     if (b) {
-      scene({ place: G.id, season, weather: 'clear', hour: 21.4, cloud: 0.05, moon: +b.dataset.m, close: near });
+      scene({ place: G.id, season, weather: 'clear', hour: 21.4, cloud: 0.05, moon: +b.dataset.m });
       up();
     }
   };
@@ -10605,7 +10028,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       };
       KEY = [row(0), row(2)];
       moonSet = moonAt();
-      fireSet = null;
       setSeason(se);
       LV.tick();
       chart();
@@ -10651,57 +10073,51 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       0,
       REG.findIndex((r) => r.id === a.place),
     );
-    travel(
-      i,
-      () => {
-        unlive();
-        if (SEAS[a.season]) {
-          turning = false;
-          setSeason(a.season);
+    travel(i, () => {
+      unlive();
+      if (SEAS[a.season]) {
+        turning = false;
+        setSeason(a.season);
+      }
+      const h = cl(+a.hour || 0, 0, 23.99),
+        w = WT.includes(a.weather) ? a.weather : 'clear';
+      let q = h / 24;
+      if (q < 0.1) q += 1;
+      q = Math.min(q, 1.95);
+      KEY = forecast(
+        { wet: a.wet != null ? cl(+a.wet) : undefined },
+        LK.w,
+        w === 'clear'
+          ? null
+          : {
+              w,
+              at: Math.max(q + (a.off ?? -0.055), 0.045),
+              d: a.off < -0.15 ? 0.16 : a.off < -0.1 ? 0.24 : 0.17,
+              s: cl(a.strength ?? 0.95, 0.4, 1),
+            },
+      );
+      if (w === 'clear')
+        for (const k of KEY) {
+          const n = 1 - ss(0.12, 0.3, Math.abs(k[0] - q));
+          k[1] *= 1 - n;
+          k[6] *= 1 - n;
+          k[8] *= 1 - n;
+          k[2] = mix(k[2], cl(a.cloud ?? 0.22), n);
+          k[4] *= 1 - 0.8 * n;
+          k[5] *= 1 - 0.7 * n;
+          k[9] = mix(k[9], Math.min(k[9], 0.32), n);
+          k[3] = mix(k[3], SE.wet * 0.5, n);
         }
-        const h = cl(+a.hour || 0, 0, 23.99),
-          w = WT.includes(a.weather) ? a.weather : 'clear';
-        let q = h / 24;
-        if (q < 0.1) q += 1;
-        q = Math.min(q, 1.95);
-        fireSet = null;
-        if (a.boma) setBoma(a.boma === 'deck');
-        KEY = forecast(
-          { wet: a.wet != null ? cl(+a.wet) : undefined },
-          LK.w,
-          w === 'clear'
-            ? null
-            : {
-                w,
-                at: Math.max(q + (a.off ?? -0.055), 0.045),
-                d: a.off < -0.15 ? 0.16 : a.off < -0.1 ? 0.24 : 0.17,
-                s: cl(a.strength ?? 0.95, 0.4, 1),
-              },
-        );
-        if (w === 'clear')
-          for (const k of KEY) {
-            const n = 1 - ss(0.12, 0.3, Math.abs(k[0] - q));
-            k[1] *= 1 - n;
-            k[6] *= 1 - n;
-            k[8] *= 1 - n;
-            k[2] = mix(k[2], cl(a.cloud ?? 0.22), n);
-            k[4] *= 1 - 0.8 * n;
-            k[5] *= 1 - 0.7 * n;
-            k[9] = mix(k[9], Math.min(k[9], 0.32), n);
-            k[3] = mix(k[3], SE.wet * 0.5, n);
-          }
-        if (a.moon != null) night = ((a.moon | 0) - (q > 0.5 ? (q > 1.5 ? 2 : 1) : 0) + 8) % 8;
-        since = 0;
-        u = q;
-        chart();
-        if (gi === i && cur) {
-          sky();
-          crowd();
-        }
-        if (a.animal) want = a.animal;
-      },
-      a.close ?? near,
-    );
+      if (a.moon != null) night = ((a.moon | 0) - (q > 0.5 ? (q > 1.5 ? 2 : 1) : 0) + 8) % 8;
+      since = 0;
+      u = q;
+      chart();
+      if (gi === i && cur) {
+        sky();
+        crowd();
+      }
+      if (a.animal) want = a.animal;
+    });
   }
   let want = null; // an animal asked for by name arrives as soon as the scene is ready
   const surprise = () => {
@@ -10716,8 +10132,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       hour: one([rnd(6.2, 7.8), rnd(8, 16), rnd(17, se === 'summer' ? 20 : 18.4), rnd(19, 23)]),
       moon: (Math.random() * 8) | 0,
       cloud: Math.random() * 0.5,
-      close: false,
-      boma: Math.random() < 0.5 ? 'deck' : 'ring',
     });
     turning = t;
     setSeason(season);
@@ -10792,7 +10206,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
           [/sunrise|dawn|first light/, 7],
           [/sunset|sundown/, /summer/.test(t) ? 19.4 : 17.9],
           [/dusk/, 19.3],
-          [/fire|deck|dinner/, 20],
           [/night|\bstars?\b|moon|milky|city light/, 21.5],
           [/morning/, 9],
           [/noon|midday/, 12.6],
@@ -10810,8 +10223,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
         3,
       ),
       cloud: /clear|\bstars?\b/.test(t) ? 0.05 : 0.25,
-      close: /fire|deck|dinner|sundown/.test(t),
-      boma: /lux|deck|dinner|sundown|linen/.test(t) ? 'deck' : /fire/.test(t) ? 'ring' : null,
       animal: f(
         [
           [/humpback/, 'humpback'],
@@ -10864,7 +10275,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     if (sample)
       try {
         a = await sample.json(
-          `You direct a live Cape Town beach landscape. Turn the visitor's wish into one scene. Reply with JSON only, keys: place (one of ${REG.map((r) => r.id).join(', ')}), season (winter = wet June-August, spring = flowers and whales, summer = dry and windy, autumn = calm), hour (0-24; sunrise is about 7.7 in winter and 5.8 in summer, sunset 17.9 in winter and 19.9 in summer), weather (one of ${WT.join(', ')}; storm = winter cold front, wind = south-easter with the tablecloth cloud, mist = sea fog), strength 0-1, cloud 0-1, moon 0-7 (0 new, 4 full), close (true to sit beside the fire), boma (ring = simple beach fire, deck = luxury timber deck, or null), animal (one of ${Object.keys(COME).join(', ')} or null), tint (hex colour for a gentle film grade), amount (0-0.4), line (under 14 plain words describing the scene). Wish: ${JSON.stringify(q.slice(0, 300))}`,
+          `You direct a live Cape Town beach landscape. Turn the visitor's wish into one scene. Reply with JSON only, keys: place (one of ${REG.map((r) => r.id).join(', ')}), season (winter = wet June-August, spring = flowers and whales, summer = dry and windy, autumn = calm), hour (0-24; sunrise is about 7.7 in winter and 5.8 in summer, sunset 17.9 in winter and 19.9 in summer), weather (one of ${WT.join(', ')}; storm = winter cold front, wind = south-easter with the tablecloth cloud, mist = sea fog), strength 0-1, cloud 0-1, moon 0-7 (0 new, 4 full), animal (one of ${Object.keys(COME).join(', ')} or null), tint (hex colour for a gentle film grade), amount (0-0.4), line (under 14 plain words describing the scene). Wish: ${JSON.stringify(q.slice(0, 300))}`,
           { modelTier: 'default' },
         );
       } catch (x) {
@@ -10875,7 +10286,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     if (own) a = read(q);
     if (/^#[0-9a-f]{6}$/i.test(a.tint || '')) mood(a.tint, +a.amount || 0.2);
     else mood(null, 0, 'Natural');
-    a.close = !!a.close;
     scene(a);
     if (!own) s.textContent = String(a.line || '').slice(0, 140);
     else if (!s.textContent)
@@ -11261,15 +10671,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       }
       return;
     }
-    const ks = K(hutZ),
-      bx = X(hutX, hutZ),
-      by = Yy(hutY, hutZ);
-    if (Math.abs(x - bx) < 2.9 * ks && y < by + 0.6 * ks && y > by - 1.7 * ks) {
-      fireSet = fireOnQ() > 0.3 ? 0 : 1;
-      note(fireSet ? 'Someone lights the fire' : 'The fire is left to burn down');
-      if (au?.on) for (let i = 0; i < 4; i++) au.play('crackle', 0, i * 0.15);
-      return;
-    }
     const H = Hh * (1 - HOR);
     if (y < H - Hh * 0.05) {
       if (li.day < 0.12) {
@@ -11414,7 +10815,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
   sky();
   bars();
   setSeason('spring');
-  setBoma(false);
   journal();
   chart();
   const force = /[?&]live\b/.test(location.search);
@@ -11455,7 +10855,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       playing = f;
     },
     live: goLive,
-    fire: (v) => (fireSet = v),
     // for tests and pictures: go somewhere at once and draw a settled frame
     still(a) {
       shot = true;
@@ -11516,7 +10915,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
     runUp,
     gnd,
     landOK,
-    fireOK: () => R3.simulated(),
     masks: () => mask.length,
     day(d) {
       T += d;
@@ -11531,7 +10929,7 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       T += d;
       moveVisitors(d, 0);
     },
-    clock: () => ({ h: hourOf(), fire: fireOnQ(), x: hutX, z: hutZ, T }),
+    clock: () => ({ h: hourOf(), T }),
     mesh: (k) => R3.mesh(k).n,
     kinds: () => [...new Set(REG.flatMap((r, i) => warmList(i)))],
     next: () => nextRound(),
@@ -11545,7 +10943,6 @@ void main(){vec3 c=one(v,0.)+one(vec2(1.-v.x+.025,v.y*1.22+.004),3.)*.55;float y
       job: !!job,
       cur: !!cur,
       day: li.day,
-      fire: fireOnQ(),
       ...st,
       vis: vis2.map((v) => v.k + (v.out ? '>' : '')),
       veil: +getComputedStyle($('veil')).opacity,

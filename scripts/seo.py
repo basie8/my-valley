@@ -35,7 +35,7 @@ USE = {
     ('As a screensaver', 'Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.')]),
   'cape': ('Learn, relax or leave it on screen', [
     ('For learning', 'Sizes and behaviour for 32 animals of the beach, the rocks and the sea, plants of the dunes, the Marine Big Five, and a calendar of the best months to see each of them for real. Children can tap animals in the scene and tick them off in a field journal.'),
-    ('For relaxing', 'Waves, wind, gulls and a crackling fire follow the weather and the surf. Set the pace to calm, sit by the fire on the sand after dark, and use it for winding down, reading or falling asleep.'),
+    ('For relaxing', 'Waves, wind and gulls follow the weather and the surf. Set the pace to calm, watch the city lights or the southern stars after dark, and use it for winding down, reading or falling asleep.'),
     ('As a screensaver', 'Press TV for the full screen with nothing but the view. It never repeats exactly, can show a clock, and has a sleep timer from 15 minutes to 2 hours. It runs in the browser on a computer, tablet, phone or smart TV that supports 3D graphics, with nothing to install.')]),
   'winter': ('Learn, relax or leave it on screen', [
     ('For learning', 'Short facts on how 19 animals get through winter, five cold regions of the world, eight moon phases, and snow that builds up and melts with the weather. Children can tap animals in the scene and tick them off in a field journal.'),
